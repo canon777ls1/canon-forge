@@ -10,7 +10,6 @@ let detailLanguage='es';
 function setDetailLanguage(lang){
   detailLanguage=lang;
   const t=copy[lang];
-  document.getElementById('detailsTitle').textContent;
   document.querySelector('#cf001-details [data-i18n="detailsTitle"]').textContent=t.detailsTitle;
   document.querySelector('#cf001-details [data-i18n="detailsLead"]').textContent=t.detailsLead;
   document.querySelector('#cf001-details [data-i18n="featuresTitle"]').textContent=t.featuresTitle;
