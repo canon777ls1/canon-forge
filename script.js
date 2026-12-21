@@ -61,12 +61,20 @@ async function cfLoadStats(){
     document.getElementById('cf001-review-count').textContent=count.toLocaleString();
   }catch(error){console.warn('CANON FORGE stats:',error);}
 }
+const CF_DOWNLOAD_KEY='cf_downloaded_'+CF_PRODUCT_ID;
 async function cfTrack(eventName){
   try{await cfRpc('track_product_event',{p_product_id:CF_PRODUCT_ID,p_event:eventName});cfLoadStats();}
-  catch(error){console.warn('CANON FORGE event tracking:',error);}
+  catch(error){
+    console.warn('CANON FORGE event tracking:',error);
+    if(eventName==='download')localStorage.removeItem(CF_DOWNLOAD_KEY);
+  }
 }
 document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>cfTrack('view'));
-document.querySelector('a[download][href*="CANON_FORGE_001"]').addEventListener('click',()=>cfTrack('download'));
+document.querySelector('a[download][href*="CANON_FORGE_001"]').addEventListener('click',()=>{
+  if(localStorage.getItem(CF_DOWNLOAD_KEY))return;
+  localStorage.setItem(CF_DOWNLOAD_KEY,'1');
+  cfTrack('download');
+});
 
 let cfSelectedRating=0;
 const cfRatingButtons=[...document.querySelectorAll('[data-rating]')];
