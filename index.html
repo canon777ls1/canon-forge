@@ -2,28 +2,34 @@
 <html lang="es">
 <head>
   <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MZS0HBG6WS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-MZS0HBG6WS');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZS0HBG6WS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MZS0HBG6WS');</script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="CANON FORGE — Minecraft builds, arenas and server assets.">
-  <title>CANON FORGE | Minecraft Digital Assets</title><link rel="stylesheet" href="styles.css">
+  <meta name="description" content="CANON FORGE #001 — Professional Main Menu. Recurso gratuito de CommandPanels para Minecraft 1.21, disponible en español, inglés y portugués brasileño.">
+  <title>CANON FORGE #001 | Professional Main Menu</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><img src="assets/canon-forge-logo.svg" alt="CANON FORGE"></a><nav><a href="#catalogo">Catálogo</a><a href="#gratis">Gratis</a><a href="#nosotros">Nosotros</a></nav></header>
+<header class="top"><a class="brand" href="#"><img src="assets/canon-forge-logo.svg" alt="CANON FORGE"></a><nav><a href="#catalogo" data-i18n="navCatalog">Catálogo</a><a href="#gratis" data-i18n="navFree">Gratis</a><a href="#nosotros" data-i18n="navAbout">Nosotros</a><select id="language" aria-label="Language"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT-BR</option></select></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">MINECRAFT DIGITAL ASSETS</div><h1>Construye algo <span>legendario.</span></h1><p>Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.</p><a class="btn" href="#catalogo">Explorar productos</a><div class="hero-mark">CF</div></section>
-<section id="catalogo" class="section"><div class="section-head"><div><div class="eyebrow">LA COLECCIÓN</div><h2>Catálogo destacado</h2></div><div class="filters"><button class="active" data-filter="all">Todos</button><button data-filter="build">Construcciones</button><button data-filter="tools">Herramientas</button></div></div>
+<section class="hero"><div class="eyebrow">MINECRAFT DIGITAL ASSETS</div><h1 data-i18n="heroTitle">Construye algo <span>legendario.</span></h1><p data-i18n="heroText">Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.</p><a class="btn" href="#catalogo" data-i18n="heroButton">Explorar productos</a><div class="hero-mark">CF</div></section>
+<section id="catalogo" class="section"><div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2 data-i18n="catalogTitle">Catálogo destacado</h2></div><div class="filters"><button class="active" data-filter="all" data-i18n="all">Todos</button><button data-filter="build" data-i18n="builds">Construcciones</button><button data-filter="tools" data-i18n="tools">Herramientas</button></div></div>
 <div class="products">
+<article class="product featured" data-category="tools">
+  <a class="product-cover" href="assets/canon-forge-001-cover.jpg" target="_blank" rel="noopener"><img src="assets/canon-forge-001-cover.jpg" alt="CANON FORGE #001 Professional Main Menu — portada"></a>
+  <div class="product-info"><span class="tag">FREE RESOURCE · CF-001</span><h3>CANON FORGE #001 — Professional Main Menu</h3>
+  <p data-i18n="p001Short">Menú principal profesional para servidores Minecraft, creado con CommandPanels. Diseño oscuro en negro y morado, accesos directos y sección de perfil.</p>
+  <div class="product-meta"><span> Minecraft Java 1.21</span><span>Paper</span><span>CommandPanels 3.21.5</span></div>
+  <div class="product-actions"><a class="btn" href="downloads/CANON_FORGE_001_Professional_Main_Menu_v1.0.0.zip" download data-i18n="download">Descargar gratis (.ZIP)</a></div></div>
+</article>
 <article class="product" data-category="build"><div class="art art-one">ABYSS<br>ETERNAL</div><div class="product-info"><span class="tag">ARENA PVP</span><h3>ABYSS ETERNAL V3</h3><p>Arena PvP de fantasía oscura. Próximamente disponible.</p><span class="price">GRATIS · PRÓXIMAMENTE</span></div></article>
 <article class="product" data-category="build"><div class="art art-two">VOID<br>CITADEL</div><div class="product-info"><span class="tag">MAPA PREMIUM</span><h3>VOID CITADEL</h3><p>Una fortaleza épica diseñada para destacar tu servidor.</p><span class="price">PRÓXIMAMENTE</span></div></article>
 <article class="product" data-category="tools"><div class="art art-three">FORGE<br>TOOLS</div><div class="product-info"><span class="tag">UTILIDADES</span><h3>CANON TOOLKIT</h3><p>Herramientas para facilitar la creación de contenido Minecraft.</p><span class="price">PRÓXIMAMENTE</span></div></article>
-</div></section>
-<section id="gratis" class="free"><div><div class="eyebrow">EMPIEZA SIN COSTO</div><h2>Recursos gratuitos</h2><p>Estamos preparando nuestros primeros lanzamientos gratuitos. Vuelve pronto para descubrirlos.</p></div><div class="free-icon">✦</div></section>
-<section id="nosotros" class="section about"><div class="eyebrow">SOBRE LA MARCA</div><h2>Forjado para creadores.</h2><p>CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.</p><p class="small">Proyecto independiente de fans. No está afiliado, respaldado ni aprobado por Mojang o Microsoft. Minecraft es una marca de sus respectivos propietarios.</p></section>
-</main><footer><span>© 2026 CANON FORGE</span><span>Creado por CANON777__</span></footer><script src="script.js"></script>
+</div>
+<section class="details" id="cf001-details"><div class="eyebrow">CANON FORGE · PRODUCT 001</div><h2 data-i18n="detailsTitle">Professional Main Menu</h2><p data-i18n="detailsLead">Un menú principal elegante y funcional para presentar las opciones más importantes de tu servidor desde una interfaz de inventario de Minecraft.</p>
+<div class="detail-grid"><div><h3 data-i18n="featuresTitle">Características</h3><ul id="features"></ul></div><div><h3 data-i18n="requirementsTitle">Requisitos</h3><ul id="requirements"></ul></div><div><h3 data-i18n="installTitle">Instalación rápida</h3><ol id="install"></ol></div></div>
+<div class="language-descriptions"><h3 data-i18n="descriptionTitle">Descripción del recurso</h3><div class="lang-description"><b>ESPAÑOL</b><p>CANON FORGE #001 — Professional Main Menu es un menú principal para servidores Minecraft que utilizan CommandPanels. Incluye una interfaz de 6 filas con estética negra y morada, accesos directos a funciones del servidor, sección de perfil del jugador, acceso a Discord configurable y botón para cerrar el menú. El paquete contiene configuraciones YAML, guía rápida, documentación y licencia en español, inglés y portugués brasileño.</p></div><div class="lang-description"><b>ENGLISH</b><p>CANON FORGE #001 — Professional Main Menu is a main menu resource for Minecraft servers running CommandPanels. It features a 6-row inventory interface with a black and purple style, shortcuts to server features, a player profile section, a configurable Discord link and a close-menu button. The package includes YAML configurations, quick-start guides, documentation and a license in Spanish, English and Brazilian Portuguese.</p></div><div class="lang-description"><b>PORTUGUÊS (BRASIL)</b><p>CANON FORGE #001 — Professional Main Menu é um menu principal para servidores Minecraft que utilizam o CommandPanels. Possui uma interface de inventário de 6 fileiras com visual preto e roxo, atalhos para funções do servidor, seção de perfil do jogador, link do Discord configurável e botão para fechar o menu. O pacote inclui configurações YAML, guia rápido, documentação e licença em espanhol, inglês e português brasileiro.</p></div></div></section>
+</section>
+<section id="gratis" class="free"><div><div class="eyebrow" data-i18n="freeEyebrow">EMPIEZA SIN COSTO</div><h2 data-i18n="freeTitle">Recursos gratuitos</h2><p data-i18n="freeText">Descarga recursos gratuitos de CANON FORGE y equipa tu servidor con herramientas y diseños nuevos.</p></div><div class="free-icon">✦</div></section>
+<section id="nosotros" class="section about"><div class="eyebrow">ABOUT CANON FORGE</div><h2 data-i18n="aboutTitle">Forjado para creadores.</h2><p data-i18n="aboutText">CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.</p><p class="small">Proyecto independiente de fans. No está afiliado, respaldado ni aprobado por Mojang o Microsoft. Minecraft es una marca de sus respectivos propietarios.</p></section>
+</main><footer><span>© 2026 CANON FORGE</span><span>Build Your Server. Define Your Style.</span></footer><script src="script.js"></script>
 </body></html>
