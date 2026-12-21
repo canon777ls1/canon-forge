@@ -17,3 +17,15 @@
 /* Keep product details hidden until the visitor requests them */
 #cf001-details{display:none}
 #cf001-details.is-open{display:block}
+
+/* CANON FORGE live stats and ratings */
+.cf-live-stats{display:flex;gap:10px 18px;flex-wrap:wrap;margin:15px 0 4px;padding:12px 14px;border:1px solid #49345e;border-radius:7px;background:#100b19;color:#cfc5dc;font-size:12px}
+.cf-live-stats strong{color:#fff}
+.cf-review-box{margin:26px 0;padding:20px;border:1px solid #49345e;border-radius:9px;background:#100b19}
+.cf-review-box h3{margin-top:0;color:#d9c5fa}
+.cf-review-box p{font-size:13px;color:#bdb3cb}
+.cf-rating-buttons{display:flex;gap:7px;margin:12px 0}
+.cf-rating-buttons button{border:1px solid #69438e;border-radius:6px;background:#171220;color:#766b83;padding:8px 12px;font-size:23px;cursor:pointer}
+.cf-rating-buttons button.selected,.cf-rating-buttons button:hover{color:#ffd166;border-color:#b77cff}
+.cf-review-submit{border:0;border-radius:5px;background:linear-gradient(100deg,#7c3aed,#b06aff);color:#fff;padding:11px 16px;font-weight:800;cursor:pointer}
+.cf-review-submit:disabled{opacity:.55;cursor:not-allowed}
