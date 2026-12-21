@@ -70,11 +70,20 @@ async function cfTrack(eventName){
   }
 }
 document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>cfTrack('view'));
-document.querySelector('a[download][href*="CANON_FORGE_001"]').addEventListener('click',()=>{
-  if(localStorage.getItem(CF_DOWNLOAD_KEY))return;
-  localStorage.setItem(CF_DOWNLOAD_KEY,'1');
-  cfTrack('download');
-});
+// Count at most one download per browser and product. Capture the click
+// at document level so the native ZIP navigation cannot bypass the handler.
+document.addEventListener('click',event=>{
+  const downloadLink=event.target.closest('a[download][href*="CANON_FORGE_001"]');
+  if(!downloadLink)return;
+  try{
+    if(localStorage.getItem(CF_DOWNLOAD_KEY)==='1')return;
+    localStorage.setItem(CF_DOWNLOAD_KEY,'1');
+    console.info('CANON FORGE: first download recorded locally for',CF_PRODUCT_ID);
+    cfTrack('download');
+  }catch(error){
+    console.error('CANON FORGE: could not save download marker',error);
+  }
+},true);
 
 let cfSelectedRating=0;
 const cfRatingButtons=[...document.querySelectorAll('[data-rating]')];
