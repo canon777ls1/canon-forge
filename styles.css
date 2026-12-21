@@ -5,3 +5,6 @@
 .product-meta span{display:inline-flex;white-space:nowrap;line-height:1.4}
 .product-cover{min-height:220px;display:flex;align-items:center;justify-content:center}
 .product-cover img{width:100%;height:auto;object-fit:contain}
+
+/* CF-001 product detail and preview */
+.text-link{display:inline-flex;align-items:center;margin-top:18px;color:#d9c5fa;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.preview-block{margin-top:28px;padding-top:22px;border-top:1px solid #352642}.preview-block h3{color:#d9c5fa}.preview-block a{display:block;max-width:760px;margin:14px auto 0;border:1px solid #49345e;border-radius:9px;overflow:hidden;background:#08060d}.preview-block img{display:block;width:100%;height:auto}.language-descriptions .lang-description{line-height:1.8;color:#c7bfd2}

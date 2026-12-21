@@ -11,3 +11,9 @@ IMPORTANTE:
 - Configura un proveedor de pagos que admita vendedores y retiros en Guatemala antes de anunciar ventas.
 - Usa únicamente construcciones, mapas y herramientas originales o con derechos de redistribución.
 - CANON FORGE es una marca independiente de fans y no está afiliada ni respaldada por Mojang o Microsoft.
+
+
+CF-001 product files
+- assets/canon-forge-001-cover.webp: product cover
+- assets/canon-forge-001-preview.png: in-game menu preview
+- downloads/CANON_FORGE_001_Professional_Main_Menu_v1.0.0.zip: downloadable product package
