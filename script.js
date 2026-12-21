@@ -28,7 +28,74 @@ function setLanguage(lang){
     const key=el.dataset.i18n;
     if(copy[lang][key])el.innerHTML=copy[lang][key];
   });
-  setDetailLanguage(document.getElementById('detailLanguage').value);
+  setDetailLanguage(detailLanguage);
 }
 document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',e=>{e.preventDefault();const panel=document.getElementById('cf001-details');panel.classList.add('is-open');panel.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.querySelectorAll('[data-detail-lang]').forEach(button=>button.addEventListener('click',()=>{setDetailLanguage(button.dataset.detailLang);document.querySelectorAll('[data-detail-lang]').forEach(b=>b.classList.toggle('active',b===button));}));setLanguage('es');
+
+/* CANON FORGE Supabase integration — public browser key only */
+const CF_SUPABASE_URL='https://iiswpdzbvjnddormegju.supabase.co';
+const CF_SUPABASE_KEY='sb_publishable_eaSDXt5RxGeR4s5vTsHLnQ_TNTKPHT3';
+const CF_PRODUCT_ID='CF-001';
+const cfHeaders={'apikey':CF_SUPABASE_KEY,'Authorization':'Bearer '+CF_SUPABASE_KEY,'Content-Type':'application/json'};
+async function cfRpc(name,payload){
+  const response=await fetch(CF_SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:cfHeaders,body:JSON.stringify(payload),keepalive:true});
+  if(!response.ok)throw new Error('Supabase RPC '+name+' failed: '+response.status);
+  return response;
+}
+async function cfLoadStats(){
+  try{
+    const [statsResponse,reviewsResponse]=await Promise.all([
+      fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.'+encodeURIComponent(CF_PRODUCT_ID),{headers:cfHeaders}),
+      fetch(CF_SUPABASE_URL+'/rest/v1/product_reviews?select=rating&product_id=eq.'+encodeURIComponent(CF_PRODUCT_ID),{headers:cfHeaders})
+    ]);
+    if(!statsResponse.ok||!reviewsResponse.ok)throw new Error('Could not load product stats');
+    const statsRows=await statsResponse.json();
+    const reviewRows=await reviewsResponse.json();
+    const stats=statsRows[0]||{views:0,downloads:0};
+    const count=reviewRows.length;
+    const average=count?reviewRows.reduce((sum,row)=>sum+Number(row.rating||0),0)/count:0;
+    document.getElementById('cf001-views').textContent=Number(stats.views||0).toLocaleString();
+    document.getElementById('cf001-downloads').textContent=Number(stats.downloads||0).toLocaleString();
+    document.getElementById('cf001-average').textContent=count?average.toFixed(1):'—';
+    document.getElementById('cf001-review-count').textContent=count.toLocaleString();
+  }catch(error){console.warn('CANON FORGE stats:',error);}
+}
+async function cfTrack(eventName){
+  try{await cfRpc('track_product_event',{p_product_id:CF_PRODUCT_ID,p_event:eventName});cfLoadStats();}
+  catch(error){console.warn('CANON FORGE event tracking:',error);}
+}
+document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>cfTrack('view'));
+document.querySelector('a[download][href*="CANON_FORGE_001"]').addEventListener('click',()=>cfTrack('download'));
+
+let cfSelectedRating=0;
+const cfRatingButtons=[...document.querySelectorAll('[data-rating]')];
+cfRatingButtons.forEach(button=>button.addEventListener('click',()=>{
+  cfSelectedRating=Number(button.dataset.rating);
+  cfRatingButtons.forEach(item=>item.classList.toggle('selected',Number(item.dataset.rating)<=cfSelectedRating));
+  document.getElementById('cf001-review-message').textContent='Has seleccionado '+cfSelectedRating+' de 5 estrellas.';
+}));
+const cfReviewSubmit=document.getElementById('cf001-submit-review');
+cfReviewSubmit.addEventListener('click',async()=>{
+  const alreadyVoted=localStorage.getItem('cf001_review_submitted');
+  if(alreadyVoted){document.getElementById('cf001-review-message').textContent='Ya enviaste una valoración desde este navegador.';return;}
+  if(!cfSelectedRating){document.getElementById('cf001-review-message').textContent='Primero selecciona una valoración.';return;}
+  cfReviewSubmit.disabled=true;
+  try{
+    await cfRpc('submit_product_review',{p_product_id:CF_PRODUCT_ID,p_rating:cfSelectedRating});
+    localStorage.setItem('cf001_review_submitted','1');
+    document.getElementById('cf001-review-message').textContent='¡Gracias! Tu valoración fue enviada.';
+    cfRatingButtons.forEach(button=>button.disabled=true);
+    cfLoadStats();
+  }catch(error){
+    console.error(error);
+    document.getElementById('cf001-review-message').textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
+    cfReviewSubmit.disabled=false;
+  }
+});
+if(localStorage.getItem('cf001_review_submitted')){
+  document.getElementById('cf001-review-message').textContent='Ya enviaste una valoración desde este navegador.';
+  cfRatingButtons.forEach(button=>button.disabled=true);
+  cfReviewSubmit.disabled=true;
+}
+cfLoadStats();
