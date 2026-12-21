@@ -30,4 +30,5 @@ function setLanguage(lang){
   });
   setDetailLanguage(document.getElementById('detailLanguage').value);
 }
+document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',e=>{e.preventDefault();const panel=document.getElementById('cf001-details');panel.classList.add('is-open');panel.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.querySelectorAll('[data-detail-lang]').forEach(button=>button.addEventListener('click',()=>{setDetailLanguage(button.dataset.detailLang);document.querySelectorAll('[data-detail-lang]').forEach(b=>b.classList.toggle('active',b===button));}));setLanguage('es');
