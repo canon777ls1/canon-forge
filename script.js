@@ -30,4 +30,4 @@ function setLanguage(lang){
   });
   setDetailLanguage(document.getElementById('detailLanguage').value);
 }
-document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.getElementById('detailLanguage').addEventListener('change',e=>setDetailLanguage(e.target.value));setLanguage('es');
+document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.querySelectorAll('[data-detail-lang]').forEach(button=>button.addEventListener('click',()=>{setDetailLanguage(button.dataset.detailLang);document.querySelectorAll('[data-detail-lang]').forEach(b=>b.classList.toggle('active',b===button));}));setLanguage('es');
