@@ -125,3 +125,29 @@ if(localStorage.getItem(CF_REVIEW_KEY)){
   cfReviewSubmit.disabled=true;
 }
 cfLoadStats();
+
+/* CANON FORGE #002 — independent product statistics */
+const CF002_PRODUCT_ID='CF-002';
+async function cf002LoadStats(){
+  try{
+    const response=await fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.'+encodeURIComponent(CF002_PRODUCT_ID),{headers:cfHeaders});
+    if(!response.ok)throw new Error('Could not load CF-002 stats');
+    const rows=await response.json();
+    const stats=rows[0]||{views:0,downloads:0};
+    document.getElementById('cf002-views').textContent=Number(stats.views||0).toLocaleString();
+    document.getElementById('cf002-downloads').textContent=Number(stats.downloads||0).toLocaleString();
+  }catch(error){console.warn('CANON FORGE #002 stats:',error);}
+}
+document.querySelector('[data-cf-details="CF-002"]').addEventListener('click',event=>{
+  event.preventDefault();
+  const panel=document.getElementById('cf002-details');
+  panel.classList.add('is-open');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  const key='cf_viewed_v2_'+CF002_PRODUCT_ID;
+  try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'view'}).then(cf002LoadStats).catch(error=>{console.warn(error);localStorage.removeItem(key);});}catch(error){console.warn(error);}
+});
+document.querySelector('[data-cf-download="CF-002"]').addEventListener('click',()=>{
+  const key='cf_downloaded_v2_'+CF002_PRODUCT_ID;
+  try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'download'}).then(cf002LoadStats).catch(error=>{console.warn(error);localStorage.removeItem(key);});}catch(error){console.warn(error);}
+},true);
+cf002LoadStats();
