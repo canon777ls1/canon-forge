@@ -188,6 +188,11 @@ function setCF002Details(lang){
  document.getElementById('cf002-note').textContent=d.note;
 }
 
+document.querySelectorAll('[data-detail-lang-002]').forEach(button=>button.addEventListener('click',()=>{
+ const lang=button.dataset.detailLang002;
+ setCF002Details(lang);
+ document.querySelectorAll('[data-detail-lang-002]').forEach(item=>item.classList.toggle('active',item===button));
+}));
 document.getElementById('language').addEventListener('change',e=>setCF002Details(e.target.value));
 setCF002Details(document.getElementById('language').value);
 
