@@ -204,21 +204,19 @@ function setCF002Details(lang){
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
 
-// Use delegated click handling so the CF-002 language controls remain responsive
-// even if the detail panel is hidden when the page initializes.
-document.addEventListener('click',event=>{
- const button=event.target.closest('[data-detail-lang-002]');
- if(!button)return;
- event.preventDefault();
- const lang=button.getAttribute('data-detail-lang-002');
- if(!['es','en','pt'].includes(lang))return;
- setCF002Details(lang);
+// CF-002 language controls: use the same direct-listener pattern as CF-001.
+const cf002LanguageButtons=[...document.querySelectorAll('[data-detail-lang-002]')];
+cf002LanguageButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    const lang=button.dataset.detailLang002;
+    if(!['es','en','pt'].includes(lang))return;
+    setCF002Details(lang);
+  });
 });
 
 const cf002GlobalLanguage=document.getElementById('language');
 function cf002SyncLanguage(){
-  const selectedLanguage=cf002GlobalLanguage.value;
-  setCF002Details(selectedLanguage);
+  setCF002Details(cf002GlobalLanguage.value);
 }
 cf002GlobalLanguage.addEventListener('change',cf002SyncLanguage);
 cf002GlobalLanguage.addEventListener('input',cf002SyncLanguage);
@@ -264,13 +262,14 @@ function cf002RenderRating(){
     button.setAttribute('aria-pressed',String(Number(button.dataset.rating002)===cf002SelectedRating));
   });
 }
-document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-rating-002]');
-  if(!button||button.disabled)return;
-  cf002SelectedRating=Number(button.dataset.rating002);
-  cf002RenderRating();
-  document.getElementById('cf002-review-message').textContent='Has seleccionado '+cf002SelectedRating+' de 5 estrellas.';
-},true);
+cf002RatingButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    if(button.disabled)return;
+    cf002SelectedRating=Number(button.dataset.rating002);
+    cf002RenderRating();
+    document.getElementById('cf002-review-message').textContent='Has seleccionado '+cf002SelectedRating+' de 5 estrellas.';
+  });
+});
 const CF002_REVIEW_KEY='cf002_review_submitted_v1';
 const cf002ReviewSubmit=document.getElementById('cf002-submit-review');
 cf002ReviewSubmit.addEventListener('click',async()=>{
