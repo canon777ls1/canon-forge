@@ -62,14 +62,23 @@ async function cfLoadStats(){
   }catch(error){console.warn('CANON FORGE stats:',error);}
 }
 const CF_DOWNLOAD_KEY='cf_downloaded_'+CF_PRODUCT_ID;
+const CF_VIEW_KEY='cf_viewed_'+CF_PRODUCT_ID;
 async function cfTrack(eventName){
   try{await cfRpc('track_product_event',{p_product_id:CF_PRODUCT_ID,p_event:eventName});cfLoadStats();}
   catch(error){
     console.warn('CANON FORGE event tracking:',error);
     if(eventName==='download')localStorage.removeItem(CF_DOWNLOAD_KEY);
+    if(eventName==='view')localStorage.removeItem(CF_VIEW_KEY);
   }
 }
-document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>cfTrack('view'));
+// Count one product-detail view per browser and product, not every repeated click.
+document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>{
+  try{
+    if(localStorage.getItem(CF_VIEW_KEY)==='1')return;
+    localStorage.setItem(CF_VIEW_KEY,'1');
+    cfTrack('view');
+  }catch(error){console.warn('CANON FORGE: could not save view marker',error);}
+});
 // Count at most one download per browser and product. Capture the click
 // at document level so the native ZIP navigation cannot bypass the handler.
 document.addEventListener('click',event=>{
