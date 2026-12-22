@@ -28,6 +28,7 @@ function setLanguage(lang){
     if(copy[lang][key])el.innerHTML=copy[lang][key];
   });
   setDetailLanguage(detailLanguage);
+  setCF002Details(lang);
 }
 function cfOpenProductDetails(productId){
   document.querySelectorAll('.details').forEach(panel=>{
@@ -137,6 +138,56 @@ if(localStorage.getItem(CF_REVIEW_KEY)){
   cfReviewSubmit.disabled=true;
 }
 cfLoadStats();
+
+
+/* CANON FORGE #002 — complete product details in ES / EN / PT-BR */
+const cf002Details={
+es:{
+title:'EconomyShopGUI Shop Configuration',
+lead:'Una configuración de tiendas lista para integrar en tu servidor, con categorías organizadas para que tus jugadores encuentren fácilmente los artículos y administradores puedan mantener la economía de forma clara.',
+featuresTitle:'Contenido incluido',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',previewTitle:'Portada del recurso',
+features:['11 archivos YAML de tiendas organizados por categorías: comida, minerales, pociones, shulkers, redstone, drops de mobs, decoración, madera, herramientas, huevos generadores y otros artículos.','Estructura preparada para utilizarse con EconomyShopGUI.','Documentación, guía de inicio rápido y licencia en español, inglés y portugués brasileño.','Paquete comprimido con las carpetas separadas por idioma para facilitar su identificación.'],
+requirements:['Minecraft Java Edition.','Paper o una plataforma compatible con EconomyShopGUI.','EconomyShopGUI 6.11.1 (versión utilizada para preparar el recurso).','Una economía activa y correctamente vinculada al plugin.'],
+install:['Realiza una copia de seguridad de la carpeta shops actual.','Extrae el archivo ZIP descargado.','Abre Configs y selecciona ES, EN o PT-BR.','Copia los archivos YAML de la carpeta shops elegida a la carpeta shops de EconomyShopGUI.','Revisa los precios y ajústalos a la economía y progresión de tu servidor.','Recarga el plugin o reinicia el servidor y comprueba cada categoría.'],
+description:'CANON FORGE #002 — EconomyShopGUI Shop Configuration es un paquete de configuración de tiendas diseñado para servidores Minecraft que utilizan EconomyShopGUI. Incluye 11 archivos YAML organizados en categorías para ofrecer una navegación clara por los artículos disponibles: comida, minerales, pociones, shulkers, redstone, drops de mobs, decoración, madera, herramientas, huevos generadores y otros artículos. El paquete también incorpora documentación, guía de inicio rápido y licencia en español, inglés y portugués brasileño. Está preparado tomando como referencia EconomyShopGUI 6.11.1. Antes de ponerlo en producción, realiza una copia de seguridad y revisa los precios para adaptarlos al equilibrio y ritmo de progresión de tu servidor.',
+note:'Antes de instalar, haz una copia de seguridad de tus tiendas actuales y revisa los precios para adaptarlos a la economía de tu servidor.'
+},
+en:{
+title:'EconomyShopGUI Shop Configuration',
+lead:'A shop configuration package ready to integrate into your server, with organized categories that help players find items and make shop management clearer for administrators.',
+featuresTitle:'Included content',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',previewTitle:'Resource cover',
+features:['11 shop YAML files organized into categories: food, minerals, potions, shulkers, redstone, mob drops, decoration, wood, tools, spawn eggs and miscellaneous items.','A structure prepared for use with EconomyShopGUI.','Documentation, quick-start guide and license in Spanish, English and Brazilian Portuguese.','A compressed package with language folders kept separate for easy identification.'],
+requirements:['Minecraft Java Edition.','Paper or a platform compatible with EconomyShopGUI.','EconomyShopGUI 6.11.1 (the version used when preparing this resource).','An active economy correctly connected to the plugin.'],
+install:['Back up your current shops folder.','Extract the downloaded ZIP archive.','Open Configs and choose ES, EN or PT-BR.','Copy the YAML files from the selected shops folder into the EconomyShopGUI shops folder.','Review prices and adjust them to your server economy and progression.','Reload the plugin or restart the server, then check each category.'],
+description:'CANON FORGE #002 — EconomyShopGUI Shop Configuration is a shop configuration package for Minecraft servers running EconomyShopGUI. It includes 11 YAML files organized into categories for clear navigation through available items: food, minerals, potions, shulkers, redstone, mob drops, decoration, wood, tools, spawn eggs and miscellaneous items. The package also includes documentation, a quick-start guide and a license in Spanish, English and Brazilian Portuguese. It was prepared with EconomyShopGUI 6.11.1 as its reference version. Before using it on a live server, make a backup and review prices to match your server’s balance and progression.',
+note:'Before installing, back up your current shops and review prices to match your server economy.'
+},
+pt:{
+title:'EconomyShopGUI Shop Configuration',
+lead:'Um pacote de configuração de lojas pronto para integrar ao seu servidor, com categorias organizadas para ajudar os jogadores a encontrar itens e facilitar a administração.',
+featuresTitle:'Conteúdo incluído',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',previewTitle:'Capa do recurso',
+features:['11 arquivos YAML de lojas organizados por categorias: comida, minérios, poções, shulkers, redstone, drops de mobs, decoração, madeira, ferramentas, ovos geradores e outros itens.','Estrutura preparada para uso com o EconomyShopGUI.','Documentação, guia de início rápido e licença em espanhol, inglês e português brasileiro.','Pacote compactado com as pastas de idioma separadas para facilitar a identificação.'],
+requirements:['Minecraft Java Edition.','Paper ou uma plataforma compatível com EconomyShopGUI.','EconomyShopGUI 6.11.1 (versão usada como referência na preparação do recurso).','Uma economia ativa e corretamente integrada ao plugin.'],
+install:['Faça backup da pasta shops atual.','Extraia o arquivo ZIP baixado.','Abra Configs e escolha ES, EN ou PT-BR.','Copie os arquivos YAML da pasta shops escolhida para a pasta shops do EconomyShopGUI.','Revise os preços e ajuste-os à economia e à progressão do seu servidor.','Recarregue o plugin ou reinicie o servidor e confira cada categoria.'],
+description:'CANON FORGE #002 — EconomyShopGUI Shop Configuration é um pacote de configuração de lojas para servidores Minecraft que utilizam o EconomyShopGUI. Inclui 11 arquivos YAML organizados em categorias para facilitar a navegação pelos itens disponíveis: comida, minérios, poções, shulkers, redstone, drops de mobs, decoração, madeira, ferramentas, ovos geradores e outros itens. O pacote também inclui documentação, guia de início rápido e licença em espanhol, inglês e português brasileiro. Foi preparado tendo como referência o EconomyShopGUI 6.11.1. Antes de usar em um servidor ativo, faça um backup e revise os preços para adequá-los ao equilíbrio e à progressão do seu servidor.',
+note:'Antes de instalar, faça backup das lojas atuais e revise os preços para adequá-los à economia do seu servidor.'
+}
+};
+function setCF002Details(lang){
+ const d=cf002Details[lang]||cf002Details.es;
+ document.getElementById('cf002-detail-title').textContent=d.title;
+ document.getElementById('cf002-detail-lead').textContent=d.lead;
+ document.getElementById('cf002-features-title').textContent=d.featuresTitle;
+ document.getElementById('cf002-requirements-title').textContent=d.requirementsTitle;
+ document.getElementById('cf002-install-title').textContent=d.installTitle;
+ document.getElementById('cf002-description-title').textContent=d.descriptionTitle;
+ document.getElementById('cf002-preview-title').textContent=d.previewTitle;
+ document.getElementById('cf002-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf002-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf002-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf002-full-description').textContent=d.description;
+ document.getElementById('cf002-note').textContent=d.note;
+}
 
 /* CANON FORGE #002 — independent product statistics and reviews */
 const CF002_PRODUCT_ID='CF-002';
