@@ -297,15 +297,3 @@ if(localStorage.getItem(CF002_REVIEW_KEY)){
   cf002RenderRating();
 }
 cf002LoadStats();
-  }catch(error){
-    console.error('CANON FORGE #002 review:',error);
-    document.getElementById('cf002-review-message').textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
-    cf002ReviewSubmit.disabled=false;
-  }
-});
-if(localStorage.getItem(CF002_REVIEW_KEY)){
-  document.getElementById('cf002-review-message').textContent='Ya enviaste una valoración desde este navegador.';
-  cf002RatingButtons.forEach(button=>button.disabled=true);
-  cf002ReviewSubmit.disabled=true;
-}
-cf002LoadStats();
