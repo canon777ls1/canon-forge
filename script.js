@@ -28,7 +28,6 @@ function setLanguage(lang){
     if(copy[lang][key])el.innerHTML=copy[lang][key];
   });
   setDetailLanguage(detailLanguage);
-  setCF002Details(lang);
 }
 function cfOpenProductDetails(productId){
   document.querySelectorAll('.details').forEach(panel=>{
@@ -188,6 +187,9 @@ function setCF002Details(lang){
  document.getElementById('cf002-full-description').textContent=d.description;
  document.getElementById('cf002-note').textContent=d.note;
 }
+
+document.getElementById('language').addEventListener('change',e=>setCF002Details(e.target.value));
+setCF002Details(document.getElementById('language').value);
 
 /* CANON FORGE #002 — independent product statistics and reviews */
 const CF002_PRODUCT_ID='CF-002';
