@@ -126,16 +126,24 @@ if(localStorage.getItem(CF_REVIEW_KEY)){
 }
 cfLoadStats();
 
-/* CANON FORGE #002 — independent product statistics */
+/* CANON FORGE #002 — independent product statistics and reviews */
 const CF002_PRODUCT_ID='CF-002';
 async function cf002LoadStats(){
   try{
-    const response=await fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.'+encodeURIComponent(CF002_PRODUCT_ID),{headers:cfHeaders});
-    if(!response.ok)throw new Error('Could not load CF-002 stats');
-    const rows=await response.json();
+    const [statsResponse,reviewsResponse]=await Promise.all([
+      fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.'+encodeURIComponent(CF002_PRODUCT_ID),{headers:cfHeaders}),
+      fetch(CF_SUPABASE_URL+'/rest/v1/product_reviews?select=rating&product_id=eq.'+encodeURIComponent(CF002_PRODUCT_ID),{headers:cfHeaders})
+    ]);
+    if(!statsResponse.ok||!reviewsResponse.ok)throw new Error('Could not load CF-002 stats and reviews');
+    const rows=await statsResponse.json();
+    const reviewRows=await reviewsResponse.json();
     const stats=rows[0]||{views:0,downloads:0};
+    const count=reviewRows.length;
+    const average=count?reviewRows.reduce((sum,row)=>sum+Number(row.rating||0),0)/count:0;
     document.getElementById('cf002-views').textContent=Number(stats.views||0).toLocaleString();
     document.getElementById('cf002-downloads').textContent=Number(stats.downloads||0).toLocaleString();
+    document.getElementById('cf002-average').textContent=count?average.toFixed(1):'—';
+    document.getElementById('cf002-review-count').textContent=count.toLocaleString();
   }catch(error){console.warn('CANON FORGE #002 stats:',error);}
 }
 document.querySelector('[data-cf-details="CF-002"]').addEventListener('click',event=>{
@@ -150,4 +158,35 @@ document.querySelector('[data-cf-download="CF-002"]').addEventListener('click',(
   const key='cf_downloaded_v2_'+CF002_PRODUCT_ID;
   try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'download'}).then(cf002LoadStats).catch(error=>{console.warn(error);localStorage.removeItem(key);});}catch(error){console.warn(error);}
 },true);
+
+let cf002SelectedRating=0;
+const cf002RatingButtons=[...document.querySelectorAll('[data-rating-002]')];
+cf002RatingButtons.forEach(button=>button.addEventListener('click',()=>{
+  cf002SelectedRating=Number(button.dataset.rating002);
+  cf002RatingButtons.forEach(item=>item.classList.toggle('selected',Number(item.dataset.rating002)<=cf002SelectedRating));
+  document.getElementById('cf002-review-message').textContent='Has seleccionado '+cf002SelectedRating+' de 5 estrellas.';
+}));
+const CF002_REVIEW_KEY='cf002_review_submitted_v1';
+const cf002ReviewSubmit=document.getElementById('cf002-submit-review');
+cf002ReviewSubmit.addEventListener('click',async()=>{
+  if(localStorage.getItem(CF002_REVIEW_KEY)){document.getElementById('cf002-review-message').textContent='Ya enviaste una valoración desde este navegador.';return;}
+  if(!cf002SelectedRating){document.getElementById('cf002-review-message').textContent='Primero selecciona una valoración.';return;}
+  cf002ReviewSubmit.disabled=true;
+  try{
+    await cfRpc('submit_product_review',{p_product_id:CF002_PRODUCT_ID,p_rating:cf002SelectedRating});
+    localStorage.setItem(CF002_REVIEW_KEY,'1');
+    document.getElementById('cf002-review-message').textContent='¡Gracias! Tu valoración fue enviada.';
+    cf002RatingButtons.forEach(button=>button.disabled=true);
+    cf002LoadStats();
+  }catch(error){
+    console.error('CANON FORGE #002 review:',error);
+    document.getElementById('cf002-review-message').textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
+    cf002ReviewSubmit.disabled=false;
+  }
+});
+if(localStorage.getItem(CF002_REVIEW_KEY)){
+  document.getElementById('cf002-review-message').textContent='Ya enviaste una valoración desde este navegador.';
+  cf002RatingButtons.forEach(button=>button.disabled=true);
+  cf002ReviewSubmit.disabled=true;
+}
 cf002LoadStats();
