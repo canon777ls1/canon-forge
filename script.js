@@ -29,7 +29,19 @@ function setLanguage(lang){
   });
   setDetailLanguage(detailLanguage);
 }
-document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',e=>{e.preventDefault();const panel=document.getElementById('cf001-details');panel.classList.add('is-open');panel.scrollIntoView({behavior:'smooth',block:'start'});});
+function cfOpenProductDetails(productId){
+  document.querySelectorAll('.details').forEach(panel=>{
+    if(panel.id!==productId+'-details')panel.classList.remove('is-open');
+  });
+  const panel=document.getElementById(productId+'-details');
+  if(!panel)return;
+  panel.classList.add('is-open');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',e=>{
+  e.preventDefault();
+  cfOpenProductDetails('cf001');
+});
 document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.querySelectorAll('[data-detail-lang]').forEach(button=>button.addEventListener('click',()=>{setDetailLanguage(button.dataset.detailLang);document.querySelectorAll('[data-detail-lang]').forEach(b=>b.classList.toggle('active',b===button));}));setLanguage('es');
 
 /* CANON FORGE Supabase integration — public browser key only */
@@ -148,9 +160,7 @@ async function cf002LoadStats(){
 }
 document.querySelector('[data-cf-details="CF-002"]').addEventListener('click',event=>{
   event.preventDefault();
-  const panel=document.getElementById('cf002-details');
-  panel.classList.add('is-open');
-  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  cfOpenProductDetails('cf002');
   const key='cf_viewed_v2_'+CF002_PRODUCT_ID;
   try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'view'}).then(cf002LoadStats).catch(error=>{console.warn(error);localStorage.removeItem(key);});}catch(error){console.warn(error);}
 });
