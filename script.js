@@ -195,7 +195,11 @@ function setCF002Details(lang){
  document.getElementById('cf002-note').textContent=d.note;
  document.getElementById('cf002-language-label').textContent=({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]||'Ver ficha en');
  document.querySelector('#cf002-details .detail-language-buttons').setAttribute('aria-label',({es:'Idioma de la ficha',en:'Details language',pt:'Idioma dos detalhes'}[lang]||'Idioma de la ficha'));
- document.querySelectorAll('[data-detail-lang-002]').forEach(button=>button.classList.toggle('active',button.dataset.detailLang002===lang));
+ document.querySelectorAll('[data-detail-lang-002]').forEach(button=>{
+  const selected=button.dataset.detailLang002===lang;
+  button.classList.toggle('active',selected);
+  button.setAttribute('aria-pressed',String(selected));
+});
  document.querySelector('#cf002-details [data-close-details]').setAttribute('aria-label',({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles'));
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
@@ -253,11 +257,20 @@ document.querySelector('[data-cf-download="CF-002"]').addEventListener('click',(
 
 let cf002SelectedRating=0;
 const cf002RatingButtons=[...document.querySelectorAll('[data-rating-002]')];
-cf002RatingButtons.forEach(button=>button.addEventListener('click',()=>{
+function cf002RenderRating(){
+  cf002RatingButtons.forEach(button=>{
+    const selected=Number(button.dataset.rating002)<=cf002SelectedRating;
+    button.classList.toggle('selected',selected);
+    button.setAttribute('aria-pressed',String(Number(button.dataset.rating002)===cf002SelectedRating));
+  });
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-rating-002]');
+  if(!button||button.disabled)return;
   cf002SelectedRating=Number(button.dataset.rating002);
-  cf002RatingButtons.forEach(item=>item.classList.toggle('selected',Number(item.dataset.rating002)<=cf002SelectedRating));
+  cf002RenderRating();
   document.getElementById('cf002-review-message').textContent='Has seleccionado '+cf002SelectedRating+' de 5 estrellas.';
-}));
+},true);
 const CF002_REVIEW_KEY='cf002_review_submitted_v1';
 const cf002ReviewSubmit=document.getElementById('cf002-submit-review');
 cf002ReviewSubmit.addEventListener('click',async()=>{
@@ -270,6 +283,20 @@ cf002ReviewSubmit.addEventListener('click',async()=>{
     document.getElementById('cf002-review-message').textContent='¡Gracias! Tu valoración fue enviada.';
     cf002RatingButtons.forEach(button=>button.disabled=true);
     cf002LoadStats();
+  }catch(error){
+    console.error('CANON FORGE #002 review:',error);
+    document.getElementById('cf002-review-message').textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
+    cf002ReviewSubmit.disabled=false;
+  }
+});
+if(localStorage.getItem(CF002_REVIEW_KEY)){
+  document.getElementById('cf002-review-message').textContent='Ya enviaste una valoración desde este navegador.';
+  cf002RatingButtons.forEach(button=>button.disabled=true);
+  cf002ReviewSubmit.disabled=true;
+}else{
+  cf002RenderRating();
+}
+cf002LoadStats();
   }catch(error){
     console.error('CANON FORGE #002 review:',error);
     document.getElementById('cf002-review-message').textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
