@@ -200,11 +200,17 @@ function setCF002Details(lang){
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
 
-document.querySelectorAll('[data-detail-lang-002]').forEach(button=>button.addEventListener('click',()=>{
- const lang=button.dataset.detailLang002;
+// Use delegated click handling so the CF-002 language controls remain responsive
+// even if the detail panel is hidden when the page initializes.
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-detail-lang-002]');
+ if(!button)return;
+ event.preventDefault();
+ const lang=button.getAttribute('data-detail-lang-002');
+ if(!['es','en','pt'].includes(lang))return;
  setCF002Details(lang);
- document.querySelectorAll('[data-detail-lang-002]').forEach(item=>item.classList.toggle('active',item===button));
-}));
+});
+
 const cf002GlobalLanguage=document.getElementById('language');
 function cf002SyncLanguage(){
   const selectedLanguage=cf002GlobalLanguage.value;
