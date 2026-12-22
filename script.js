@@ -204,22 +204,22 @@ function setCF002Details(lang){
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
 
-// CF-002 language controls: use the same direct-listener pattern as CF-001.
-const cf002LanguageButtons=[...document.querySelectorAll('[data-detail-lang-002]')];
-cf002LanguageButtons.forEach(button=>{
-  button.addEventListener('click',()=>{
-    const lang=button.dataset.detailLang002;
-    if(!['es','en','pt'].includes(lang))return;
-    setCF002Details(lang);
-  });
-});
+// CF-002 language controls — delegated capture handlers for reliable interaction.
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#cf002-details [data-detail-lang-002]');
+ if(!button)return;
+ event.preventDefault();
+ event.stopPropagation();
+ const lang=button.getAttribute('data-detail-lang-002');
+ if(!Object.prototype.hasOwnProperty.call(cf002Details,lang))return;
+ setCF002Details(lang);
+},true);
 
 const cf002GlobalLanguage=document.getElementById('language');
-function cf002SyncLanguage(){
-  setCF002Details(cf002GlobalLanguage.value);
-}
-cf002GlobalLanguage.addEventListener('change',cf002SyncLanguage);
-cf002GlobalLanguage.addEventListener('input',cf002SyncLanguage);
+cf002GlobalLanguage.addEventListener('change',()=>{
+ const lang=cf002GlobalLanguage.value;
+ if(Object.prototype.hasOwnProperty.call(cf002Details,lang))setCF002Details(lang);
+});
 setCF002Details(cf002GlobalLanguage.value);
 
 /* CANON FORGE #002 — independent product statistics and reviews */
@@ -254,22 +254,24 @@ document.querySelector('[data-cf-download="CF-002"]').addEventListener('click',(
 },true);
 
 let cf002SelectedRating=0;
-const cf002RatingButtons=[...document.querySelectorAll('[data-rating-002]')];
+const cf002RatingButtons=[...document.querySelectorAll('#cf002-details [data-rating-002]')];
 function cf002RenderRating(){
-  cf002RatingButtons.forEach(button=>{
-    const selected=Number(button.dataset.rating002)<=cf002SelectedRating;
-    button.classList.toggle('selected',selected);
-    button.setAttribute('aria-pressed',String(Number(button.dataset.rating002)===cf002SelectedRating));
-  });
+ cf002RatingButtons.forEach(button=>{
+  const value=Number(button.getAttribute('data-rating-002'));
+  button.classList.toggle('selected',value<=cf002SelectedRating);
+  button.setAttribute('aria-pressed',String(value===cf002SelectedRating));
+ });
 }
-cf002RatingButtons.forEach(button=>{
-  button.addEventListener('click',()=>{
-    if(button.disabled)return;
-    cf002SelectedRating=Number(button.dataset.rating002);
-    cf002RenderRating();
-    document.getElementById('cf002-review-message').textContent='Has seleccionado '+cf002SelectedRating+' de 5 estrellas.';
-  });
-});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#cf002-details [data-rating-002]');
+ if(!button||button.disabled)return;
+ event.preventDefault();
+ event.stopPropagation();
+ cf002SelectedRating=Number(button.getAttribute('data-rating-002'));
+ cf002RenderRating();
+ document.getElementById('cf002-review-message').textContent=({es:'Has seleccionado ',en:'You selected ',pt:'Você selecionou '}[cf002GlobalLanguage.value]||'Has seleccionado ')+cf002SelectedRating+({es:' de 5 estrellas.',en:' out of 5 stars.',pt:' de 5 estrelas.'}[cf002GlobalLanguage.value]||' de 5 estrellas.');
+},true);
+cf002RenderRating();
 const CF002_REVIEW_KEY='cf002_review_submitted_v1';
 const cf002ReviewSubmit=document.getElementById('cf002-submit-review');
 cf002ReviewSubmit.addEventListener('click',async()=>{
