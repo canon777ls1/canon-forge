@@ -205,8 +205,14 @@ document.querySelectorAll('[data-detail-lang-002]').forEach(button=>button.addEv
  setCF002Details(lang);
  document.querySelectorAll('[data-detail-lang-002]').forEach(item=>item.classList.toggle('active',item===button));
 }));
-document.getElementById('language').addEventListener('change',e=>setCF002Details(e.target.value));
-setCF002Details(document.getElementById('language').value);
+const cf002GlobalLanguage=document.getElementById('language');
+function cf002SyncLanguage(){
+  const selectedLanguage=cf002GlobalLanguage.value;
+  setCF002Details(selectedLanguage);
+}
+cf002GlobalLanguage.addEventListener('change',cf002SyncLanguage);
+cf002GlobalLanguage.addEventListener('input',cf002SyncLanguage);
+setCF002Details(cf002GlobalLanguage.value);
 
 /* CANON FORGE #002 — independent product statistics and reviews */
 const CF002_PRODUCT_ID='CF-002';
