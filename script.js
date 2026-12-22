@@ -61,8 +61,8 @@ async function cfLoadStats(){
     document.getElementById('cf001-review-count').textContent=count.toLocaleString();
   }catch(error){console.warn('CANON FORGE stats:',error);}
 }
-const CF_DOWNLOAD_KEY='cf_downloaded_'+CF_PRODUCT_ID;
-const CF_VIEW_KEY='cf_viewed_'+CF_PRODUCT_ID;
+const CF_DOWNLOAD_KEY='cf_downloaded_v2_'+CF_PRODUCT_ID;
+const CF_VIEW_KEY='cf_viewed_v2_'+CF_PRODUCT_ID;
 async function cfTrack(eventName){
   try{await cfRpc('track_product_event',{p_product_id:CF_PRODUCT_ID,p_event:eventName});cfLoadStats();}
   catch(error){
@@ -101,15 +101,16 @@ cfRatingButtons.forEach(button=>button.addEventListener('click',()=>{
   cfRatingButtons.forEach(item=>item.classList.toggle('selected',Number(item.dataset.rating)<=cfSelectedRating));
   document.getElementById('cf001-review-message').textContent='Has seleccionado '+cfSelectedRating+' de 5 estrellas.';
 }));
+const CF_REVIEW_KEY='cf001_review_submitted_v2';
 const cfReviewSubmit=document.getElementById('cf001-submit-review');
 cfReviewSubmit.addEventListener('click',async()=>{
-  const alreadyVoted=localStorage.getItem('cf001_review_submitted');
+  const alreadyVoted=localStorage.getItem(CF_REVIEW_KEY);
   if(alreadyVoted){document.getElementById('cf001-review-message').textContent='Ya enviaste una valoración desde este navegador.';return;}
   if(!cfSelectedRating){document.getElementById('cf001-review-message').textContent='Primero selecciona una valoración.';return;}
   cfReviewSubmit.disabled=true;
   try{
     await cfRpc('submit_product_review',{p_product_id:CF_PRODUCT_ID,p_rating:cfSelectedRating});
-    localStorage.setItem('cf001_review_submitted','1');
+    localStorage.setItem(CF_REVIEW_KEY,'1');
     document.getElementById('cf001-review-message').textContent='¡Gracias! Tu valoración fue enviada.';
     cfRatingButtons.forEach(button=>button.disabled=true);
     cfLoadStats();
@@ -119,7 +120,7 @@ cfReviewSubmit.addEventListener('click',async()=>{
     cfReviewSubmit.disabled=false;
   }
 });
-if(localStorage.getItem('cf001_review_submitted')){
+if(localStorage.getItem(CF_REVIEW_KEY)){
   document.getElementById('cf001-review-message').textContent='Ya enviaste una valoración desde este navegador.';
   cfRatingButtons.forEach(button=>button.disabled=true);
   cfReviewSubmit.disabled=true;
