@@ -465,7 +465,15 @@ function setCF004Details(lang){
  document.querySelector('#cf004-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
 const cf004Lang=document.getElementById('language');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-detail-lang-004]');if(!b)return;e.preventDefault();e.stopPropagation();setCF004Details(b.dataset.detailLang004);},true);
+// CF-004: bind language buttons directly to this product's detail panel.
+document.querySelectorAll('#cf004-details [data-detail-lang-004]').forEach(button=>{
+ button.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  const lang=button.getAttribute('data-detail-lang-004');
+  if(Object.prototype.hasOwnProperty.call(cf004Details,lang))setCF004Details(lang);
+ });
+});
 cf004Lang.addEventListener('change',()=>setCF004Details(cf004Lang.value));
 setCF004Details(cf004Lang.value);
 const CF004_PRODUCT_ID='CF-004';
@@ -490,9 +498,27 @@ function cf004Track(eventName){
 document.querySelector('[data-cf-details="CF-004"]').addEventListener('click',e=>{e.preventDefault();cfOpenProductDetails('cf004');cf004Track('view');});
 document.addEventListener('click',e=>{if(e.target.closest('a[data-cf-download="CF-004"]'))cf004Track('download');},true);
 let cf004Rating=0;
-const cf004Buttons=[...document.querySelectorAll('[data-rating-004]')];
-function cf004RenderRating(){cf004Buttons.forEach(b=>{const n=Number(b.dataset.rating004);b.classList.toggle('selected',n<=cf004Rating);b.setAttribute('aria-pressed',String(n===cf004Rating));});}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rating-004]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();cf004Rating=Number(b.dataset.rating004);cf004RenderRating();const l=cf004Lang.value;document.getElementById('cf004-review-message').textContent=({es:'Has seleccionado ',en:'You selected ',pt:'Você selecionou '}[l])+cf004Rating+({es:' de 5 estrellas.',en:' out of 5 stars.',pt:' de 5 estrelas.'}[l]);},true);
+const cf004Buttons=[...document.querySelectorAll('#cf004-details [data-rating-004]')];
+function cf004RenderRating(){
+ cf004Buttons.forEach(button=>{
+  const value=Number(button.getAttribute('data-rating-004'));
+  button.classList.toggle('selected',value<=cf004Rating);
+  button.setAttribute('aria-pressed',String(value===cf004Rating));
+ });
+}
+cf004Buttons.forEach(button=>button.addEventListener('click',event=>{
+ event.preventDefault();
+ event.stopPropagation();
+ if(button.disabled)return;
+ cf004Rating=Number(button.getAttribute('data-rating-004'));
+ cf004RenderRating();
+ const lang=cf004Lang.value;
+ document.getElementById('cf004-review-message').textContent=({
+  es:'Has seleccionado '+cf004Rating+' de 5 estrellas.',
+  en:'You selected '+cf004Rating+' out of 5 stars.',
+  pt:'Você selecionou '+cf004Rating+' de 5 estrelas.'
+}[lang]);
+}));
 cf004RenderRating();
 const CF004_REVIEW_KEY='cf004_review_submitted_v1';
 const cf004Submit=document.getElementById('cf004-submit-review');
