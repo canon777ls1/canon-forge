@@ -1,4 +1,4 @@
-const copy={es:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Gratis',navAbout:'Nosotros',heroTitle:'Construye algo <span>legendario.</span>',heroText:'Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.',heroButton:'Explorar productos',catalogTitle:'Catálogo destacado',all:'Todos',builds:'Construcciones',tools:'Herramientas',p001Short:'Menú principal profesional para servidores Minecraft, creado con CommandPanels. Diseño oscuro en negro y morado, accesos directos y sección de perfil.',p002Short:'Configuración de tiendas para EconomyShopGUI con categorías organizadas para servidores Minecraft. Incluye archivos, documentación, guía rápida y licencia en español, inglés y portugués brasileño.',download:'Descargar gratis (.ZIP)',viewDetails:'Ver detalles',previewTitle:'Vista previa del menú',detailsTitle:'Professional Main Menu',detailsLead:'Un menú principal elegante y funcional para presentar las opciones más importantes de tu servidor desde una interfaz de inventario de Minecraft.',featuresTitle:'Características',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',detailLanguageLabel:'Ver ficha en',hideDetails:'Ocultar detalles',freeEyebrow:'EMPIEZA SIN COSTO',freeTitle:'Recursos gratuitos',freeText:'Descarga recursos gratuitos de CANON FORGE y equipa tu servidor con herramientas y diseños nuevos.',aboutTitle:'Forjado para creadores.',aboutText:'CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.',pluginsTitle:'Plugins originales',pluginsIntro:'Complementos creados por CANON FORGE para ampliar las posibilidades de tu servidor Minecraft.',pluginsCount:'PROYECTOS EN DESARROLLO',pluginsEmptyTitle:'Estamos forjando algo nuevo.',pluginsEmptyText:'Próximamente encontrarás aquí plugins originales desarrollados por CANON FORGE. Cada publicación incluirá información, compatibilidad, documentación y descarga.',pluginsStatus:'PRÓXIMAMENTE'},en:{navCatalog:'Catalog',navPlugins:'Plugins',navFree:'Free',navAbout:'About',heroTitle:'Build something <span>legendary.</span>',heroText:'Arenas, maps and digital tools to take your Minecraft server to the next level.',heroButton:'Explore products',catalogTitle:'Featured catalog',all:'All',builds:'Builds',tools:'Tools',p001Short:'A professional main menu for Minecraft servers, built with CommandPanels. Dark black-and-purple design, quick links and a player profile section.',p002Short:'An EconomyShopGUI shop configuration with organized categories for Minecraft servers. Includes configuration files, documentation, a quick-start guide and a license in Spanish, English and Brazilian Portuguese.',download:'Download free (.ZIP)',viewDetails:'View details',previewTitle:'Menu preview',detailsTitle:'Professional Main Menu',detailsLead:'An elegant, functional main menu to present your server’s most important options through a Minecraft inventory interface.',featuresTitle:'Features',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',detailLanguageLabel:'View details in',hideDetails:'Hide details',freeEyebrow:'GET STARTED FOR FREE',freeTitle:'Free resources',freeText:'Download free CANON FORGE resources and equip your server with new tools and designs.',aboutTitle:'Forged for creators.',aboutText:'CANON FORGE creates original digital resources for the Minecraft community: maps, arenas, builds and server tools.',pluginsTitle:'Original plugins',pluginsIntro:'Add-ons created by CANON FORGE to expand the possibilities of your Minecraft server.',pluginsCount:'PROJECTS IN DEVELOPMENT',pluginsEmptyTitle:'We are forging something new.',pluginsEmptyText:'Original plugins developed by CANON FORGE will be available here soon. Each release will include details, compatibility, documentation and a download.',pluginsStatus:'COMING SOON'},pt:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Grátis',navAbout:'Sobre',heroTitle:'Construa algo <span>lendário.</span>',heroText:'Arenas, mapas e ferramentas digitais para levar seu servidor Minecraft ao próximo nível.',heroButton:'Explorar produtos',catalogTitle:'Catálogo em destaque',all:'Todos',builds:'Construções',tools:'Ferramentas',p001Short:'Menu principal profissional para servidores Minecraft, criado com CommandPanels. Visual escuro em preto e roxo, atalhos e seção de perfil.',p002Short:'Configuração de lojas para EconomyShopGUI com categorias organizadas para servidores Minecraft. Inclui arquivos, documentação, guia rápido e licença em espanhol, inglês e português brasileiro.',download:'Baixar grátis (.ZIP)',viewDetails:'Ver detalhes',previewTitle:'Prévia do menu',detailsTitle:'Professional Main Menu',detailsLead:'Um menu principal elegante e funcional para apresentar as opções mais importantes do seu servidor em uma interface de inventário do Minecraft.',featuresTitle:'Recursos',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',detailLanguageLabel:'Ver detalhes em',hideDetails:'Ocultar detalhes',freeEyebrow:'COMECE SEM CUSTO',freeTitle:'Recursos gratuitos',freeText:'Baixe recursos gratuitos da CANON FORGE e equipe seu servidor com novas ferramentas e designs.',aboutTitle:'Forjado para criadores.',aboutText:'A CANON FORGE cria recursos digitais originais para a comunidade Minecraft: mapas, arenas, construções e ferramentas para servidores.',pluginsTitle:'Plugins originais',pluginsIntro:'Complementos criados pela CANON FORGE para ampliar as possibilidades do seu servidor Minecraft.',pluginsCount:'PROJETOS EM DESENVOLVIMENTO',pluginsEmptyTitle:'Estamos forjando algo novo.',pluginsEmptyText:'Em breve você encontrará aqui plugins originais desenvolvidos pela CANON FORGE. Cada lançamento incluirá informações, compatibilidade, documentação e download.',pluginsStatus:'EM BREVE'}};
+const copy={es:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Gratis',navAbout:'Nosotros',heroTitle:'Construye algo <span>legendario.</span>',heroText:'Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.',heroButton:'Explorar productos',catalogTitle:'Catálogo destacado',all:'Todos',builds:'Construcciones',tools:'Herramientas',p001Short:'Menú principal profesional para servidores Minecraft, creado con CommandPanels. Diseño oscuro en negro y morado, accesos directos y sección de perfil.',p002Short:'Configuración de tiendas para EconomyShopGUI con categorías organizadas para servidores Minecraft. Incluye archivos, documentación, guía rápida y licencia en español, inglés y portugués brasileño.',p003Short:'Menú profesional de trabajos para Minecraft, creado con DeluxeMenus e integrado con Jobs Reborn. Incluye 11 profesiones, estadísticas del jugador y opciones para gestionar sus trabajos.',download:'Descargar gratis (.ZIP)',viewDetails:'Ver detalles',previewTitle:'Vista previa del menú',detailsTitle:'Professional Main Menu',detailsLead:'Un menú principal elegante y funcional para presentar las opciones más importantes de tu servidor desde una interfaz de inventario de Minecraft.',featuresTitle:'Características',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',detailLanguageLabel:'Ver ficha en',hideDetails:'Ocultar detalles',freeEyebrow:'EMPIEZA SIN COSTO',freeTitle:'Recursos gratuitos',freeText:'Descarga recursos gratuitos de CANON FORGE y equipa tu servidor con herramientas y diseños nuevos.',aboutTitle:'Forjado para creadores.',aboutText:'CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.',pluginsTitle:'Plugins originales',pluginsIntro:'Complementos creados por CANON FORGE para ampliar las posibilidades de tu servidor Minecraft.',pluginsCount:'PROYECTOS EN DESARROLLO',pluginsEmptyTitle:'Estamos forjando algo nuevo.',pluginsEmptyText:'Próximamente encontrarás aquí plugins originales desarrollados por CANON FORGE. Cada publicación incluirá información, compatibilidad, documentación y descarga.',pluginsStatus:'PRÓXIMAMENTE'},en:{navCatalog:'Catalog',navPlugins:'Plugins',navFree:'Free',navAbout:'About',heroTitle:'Build something <span>legendary.</span>',heroText:'Arenas, maps and digital tools to take your Minecraft server to the next level.',heroButton:'Explore products',catalogTitle:'Featured catalog',all:'All',builds:'Builds',tools:'Tools',p001Short:'A professional main menu for Minecraft servers, built with CommandPanels. Dark black-and-purple design, quick links and a player profile section.',p002Short:'An EconomyShopGUI shop configuration with organized categories for Minecraft servers. Includes configuration files, documentation, a quick-start guide and a license in Spanish, English and Brazilian Portuguese.',p003Short:'A professional Minecraft jobs menu built with DeluxeMenus and integrated with Jobs Reborn. Includes 11 jobs, player statistics, and job management options.',download:'Download free (.ZIP)',viewDetails:'View details',previewTitle:'Menu preview',detailsTitle:'Professional Main Menu',detailsLead:'An elegant, functional main menu to present your server’s most important options through a Minecraft inventory interface.',featuresTitle:'Features',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',detailLanguageLabel:'View details in',hideDetails:'Hide details',freeEyebrow:'GET STARTED FOR FREE',freeTitle:'Free resources',freeText:'Download free CANON FORGE resources and equip your server with new tools and designs.',aboutTitle:'Forged for creators.',aboutText:'CANON FORGE creates original digital resources for the Minecraft community: maps, arenas, builds and server tools.',pluginsTitle:'Original plugins',pluginsIntro:'Add-ons created by CANON FORGE to expand the possibilities of your Minecraft server.',pluginsCount:'PROJECTS IN DEVELOPMENT',pluginsEmptyTitle:'We are forging something new.',pluginsEmptyText:'Original plugins developed by CANON FORGE will be available here soon. Each release will include details, compatibility, documentation and a download.',pluginsStatus:'COMING SOON'},pt:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Grátis',navAbout:'Sobre',heroTitle:'Construa algo <span>lendário.</span>',heroText:'Arenas, mapas e ferramentas digitais para levar seu servidor Minecraft ao próximo nível.',heroButton:'Explorar produtos',catalogTitle:'Catálogo em destaque',all:'Todos',builds:'Construções',tools:'Ferramentas',p001Short:'Menu principal profissional para servidores Minecraft, criado com CommandPanels. Visual escuro em preto e roxo, atalhos e seção de perfil.',p002Short:'Configuração de lojas para EconomyShopGUI com categorias organizadas para servidores Minecraft. Inclui arquivos, documentação, guia rápido e licença em espanhol, inglês e português brasileiro.',p003Short:'Menu profissional de profissões para Minecraft, criado com DeluxeMenus e integrado ao Jobs Reborn. Inclui 11 profissões, estatísticas do jogador e opções para gerenciar suas profissões.',download:'Baixar grátis (.ZIP)',viewDetails:'Ver detalhes',previewTitle:'Prévia do menu',detailsTitle:'Professional Main Menu',detailsLead:'Um menu principal elegante e funcional para apresentar as opções mais importantes do seu servidor em uma interface de inventário do Minecraft.',featuresTitle:'Recursos',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',detailLanguageLabel:'Ver detalhes em',hideDetails:'Ocultar detalhes',freeEyebrow:'COMECE SEM CUSTO',freeTitle:'Recursos gratuitos',freeText:'Baixe recursos gratuitos da CANON FORGE e equipe seu servidor com novas ferramentas e designs.',aboutTitle:'Forjado para criadores.',aboutText:'A CANON FORGE cria recursos digitais originais para a comunidade Minecraft: mapas, arenas, construções e ferramentas para servidores.',pluginsTitle:'Plugins originais',pluginsIntro:'Complementos criados pela CANON FORGE para ampliar as possibilidades do seu servidor Minecraft.',pluginsCount:'PROJETOS EM DESENVOLVIMENTO',pluginsEmptyTitle:'Estamos forjando algo novo.',pluginsEmptyText:'Em breve você encontrará aqui plugins originais desenvolvidos pela CANON FORGE. Cada lançamento incluirá informações, compatibilidade, documentação e download.',pluginsStatus:'EM BREVE'}};
 const lists={es:{features:['Interfaz de inventario de 6 filas.','Diseño negro y morado.','Accesos directos a funciones del servidor.','Sección de perfil del jugador.','Enlace de Discord configurable.','Botón para cerrar el menú.','Archivos, documentación y licencia en 3 idiomas.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Plugins requeridos por los comandos que decidas usar.'],install:['Extrae el archivo ZIP.','Elige solo una configuración de idioma.','Coloca el YAML en la carpeta de CommandPanels.','Configura tu enlace de Discord y revisa los comandos.','Recarga CommandPanels y prueba el menú.']},en:{features:['6-row inventory interface.','Black and purple design.','Shortcuts to server features.','Player profile section.','Configurable Discord link.','Menu close button.','Files, documentation and license in 3 languages.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Any plugins required by the commands you choose to use.'],install:['Extract the ZIP archive.','Choose only one language configuration.','Place the YAML file in the CommandPanels folder.','Set your Discord link and review the commands.','Reload CommandPanels and test the menu.']},pt:{features:['Interface de inventário com 6 fileiras.','Design preto e roxo.','Atalhos para funções do servidor.','Seção de perfil do jogador.','Link do Discord configurável.','Botão para fechar o menu.','Arquivos, documentação e licença em 3 idiomas.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Plugins exigidos pelos comandos que você decidir usar.'],install:['Extraia o arquivo ZIP.','Escolha apenas uma configuração de idioma.','Coloque o YAML na pasta do CommandPanels.','Configure seu link do Discord e revise os comandos.','Recarregue o CommandPanels e teste o menu.']}};
 const descriptions={
 es:'CANON FORGE #001 — Professional Main Menu es un recurso de menú principal para servidores Minecraft que utilizan CommandPanels. La configuración ofrece una interfaz de inventario de 6 filas con diseño negro y morado, accesos directos a funciones del servidor, sección de perfil del jugador, enlace de Discord configurable y botón para cerrar el menú. El paquete incluye tres configuraciones YAML (español, inglés y portugués brasileño), guías de inicio rápido, documentación y licencias en los tres idiomas. Utiliza solo una configuración de idioma a la vez y personaliza los comandos y la invitación de Discord para tu servidor.',
@@ -298,3 +298,153 @@ if(localStorage.getItem(CF002_REVIEW_KEY)){
   cf002RenderRating();
 }
 cf002LoadStats();
+
+
+/* CANON FORGE #003 — Professional Jobs Menu: multilingual details and independent stats */
+const cf003Details={
+ es:{
+  title:'Professional Jobs Menu',
+  lead:'Una interfaz de profesiones para servidores Minecraft que combina DeluxeMenus con Jobs Reborn.',
+  featuresTitle:'Contenido incluido',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',previewTitle:'Portada del recurso',
+  features:['Menú DeluxeMenus de 54 espacios con acceso a 11 profesiones.','Panel de estadísticas del jugador y opción para abandonar todos los trabajos.','Archivos de definición de los 11 trabajos utilizados por el menú y el trabajo predeterminado None.','Configuración del menú y documentación, guía rápida y licencia en ES, EN y PT-BR.'],
+  requirements:['Minecraft Java Edition 1.21.x y Paper.','DeluxeMenus.','Jobs Reborn.','PlaceholderAPI con las expansiones necesarias para los placeholders del menú.','Vault y un plugin de economía compatible para mostrar el saldo.'],
+  install:['Haz una copia de seguridad de las carpetas de DeluxeMenus y Jobs Reborn.','Extrae el ZIP y elige un solo idioma para el menú.','Instala jobmenu.yml en la carpeta de menús de DeluxeMenus y registra el menú según tu versión.','Copia únicamente los archivos de trabajos incluidos en la carpeta jobs de Jobs Reborn; no reemplaces la configuración general ni la base de datos.','Comprueba dependencias, placeholders y comandos, y reinicia o recarga según la documentación de los plugins.','Prueba entrar y salir de las 11 profesiones y la opción de abandonar todos los trabajos.'],
+  description:'CANON FORGE #003 — Professional Jobs Menu es una interfaz de profesiones para servidores Minecraft que utilizan DeluxeMenus y Jobs Reborn. El menú presenta 11 profesiones, estadísticas del jugador y acciones para entrar o salir de los trabajos. El paquete incluye el menú traducido al español, inglés y portugués brasileño, además de los archivos de definición de los trabajos utilizados por el menú. También incorpora documentación, guía rápida y licencia en los tres idiomas. Requiere que instales por separado DeluxeMenus, Jobs Reborn, PlaceholderAPI con las expansiones necesarias y Vault con una economía compatible.',
+  note:'Haz una copia de seguridad antes de instalar. El paquete no incluye plugins de terceros ni la base de datos de tu servidor.'
+ },
+ en:{
+  title:'Professional Jobs Menu',
+  lead:'A Minecraft jobs interface combining DeluxeMenus with Jobs Reborn.',
+  featuresTitle:'Included content',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',previewTitle:'Resource cover',
+  features:['A 54-slot DeluxeMenus interface with access to 11 jobs.','Player statistics panel and an option to leave all jobs.','Definition files for the 11 jobs used by the menu and the default None job.','Menu configuration, documentation, quick-start guide, and license in ES, EN, and PT-BR.'],
+  requirements:['Minecraft Java Edition 1.21.x and Paper.','DeluxeMenus.','Jobs Reborn.','PlaceholderAPI with the expansions required by the menu placeholders.','Vault and a compatible economy plugin to display the balance.'],
+  install:['Back up your DeluxeMenus and Jobs Reborn folders.','Extract the ZIP and choose one menu language.','Place jobmenu.yml in the DeluxeMenus menus folder and register the menu according to your version.','Copy only the included job definition files into the Jobs Reborn jobs folder; do not replace the general configuration or database.','Check dependencies, placeholders, and commands, then reload or restart according to the plugins’ documentation.','Test joining and leaving all 11 jobs and the leave-all option.'],
+  description:'CANON FORGE #003 — Professional Jobs Menu is a jobs interface for Minecraft servers using DeluxeMenus and Jobs Reborn. The menu features 11 jobs, player statistics, and actions to join or leave jobs. The package includes the menu translated into Spanish, English, and Brazilian Portuguese, plus the job definition files used by the menu. Documentation, a quick-start guide, and a license are also included in all three languages. DeluxeMenus, Jobs Reborn, PlaceholderAPI with the required expansions, and Vault with a compatible economy plugin must be installed separately.',
+  note:'Back up your server before installation. Third-party plugins and your server database are not included.'
+ },
+ pt:{
+  title:'Professional Jobs Menu',
+  lead:'Uma interface de profissões para servidores Minecraft que combina DeluxeMenus com Jobs Reborn.',
+  featuresTitle:'Conteúdo incluído',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',previewTitle:'Capa do recurso',
+  features:['Menu DeluxeMenus de 54 slots com acesso a 11 profissões.','Painel de estatísticas do jogador e opção para abandonar todas as profissões.','Arquivos de definição das 11 profissões usadas pelo menu e da profissão padrão None.','Configuração do menu, documentação, guia rápido e licença em ES, EN e PT-BR.'],
+  requirements:['Minecraft Java Edition 1.21.x e Paper.','DeluxeMenus.','Jobs Reborn.','PlaceholderAPI com as expansões necessárias para os placeholders do menu.','Vault e um plugin de economia compatível para exibir o saldo.'],
+  install:['Faça backup das pastas do DeluxeMenus e do Jobs Reborn.','Extraia o ZIP e escolha apenas um idioma para o menu.','Coloque jobmenu.yml na pasta de menus do DeluxeMenus e registre o menu conforme sua versão.','Copie somente os arquivos de definição de profissões incluídos para a pasta jobs do Jobs Reborn; não substitua a configuração geral nem o banco de dados.','Confira dependências, placeholders e comandos; depois recarregue ou reinicie conforme a documentação dos plugins.','Teste entrar e sair das 11 profissões e a opção de abandonar todas.'],
+  description:'CANON FORGE #003 — Professional Jobs Menu é uma interface de profissões para servidores Minecraft que utilizam DeluxeMenus e Jobs Reborn. O menu apresenta 11 profissões, estatísticas do jogador e ações para entrar ou sair das profissões. O pacote inclui o menu traduzido para espanhol, inglês e português brasileiro, além dos arquivos de definição das profissões utilizadas pelo menu. Também inclui documentação, guia rápido e licença nos três idiomas. DeluxeMenus, Jobs Reborn, PlaceholderAPI com as expansões necessárias e Vault com um plugin de economia compatível devem ser instalados separadamente.',
+  note:'Faça backup antes da instalação. Plugins de terceiros e o banco de dados do seu servidor não estão incluídos.'
+ }
+};
+function setCF003Details(lang){
+ const d=cf003Details[lang]||cf003Details.es;
+ document.getElementById('cf003-detail-title').textContent=d.title;
+ document.getElementById('cf003-detail-lead').textContent=d.lead;
+ document.getElementById('cf003-features-title').textContent=d.featuresTitle;
+ document.getElementById('cf003-requirements-title').textContent=d.requirementsTitle;
+ document.getElementById('cf003-install-title').textContent=d.installTitle;
+ document.getElementById('cf003-description-title').textContent=d.descriptionTitle;
+ document.getElementById('cf003-preview-title').textContent=d.previewTitle;
+ document.getElementById('cf003-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf003-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf003-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('cf003-full-description').textContent=d.description;
+ document.getElementById('cf003-note').textContent=d.note;
+ document.getElementById('cf003-language-label').textContent=({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]);
+ document.querySelectorAll('[data-detail-lang-003]').forEach(button=>{
+  const selected=button.getAttribute('data-detail-lang-003')===lang;
+  button.classList.toggle('active',selected);
+  button.setAttribute('aria-pressed',String(selected));
+ });
+ document.querySelector('#cf003-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
+ document.querySelector('#cf003-details [data-close-details]').setAttribute('aria-label',({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]));
+}
+const cf003GlobalLanguage=document.getElementById('language');
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#cf003-details [data-detail-lang-003]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ const lang=button.getAttribute('data-detail-lang-003');
+ if(Object.prototype.hasOwnProperty.call(cf003Details,lang))setCF003Details(lang);
+},true);
+cf003GlobalLanguage.addEventListener('change',()=>setCF003Details(cf003GlobalLanguage.value));
+setCF003Details(cf003GlobalLanguage.value);
+
+const CF003_PRODUCT_ID='CF-003';
+async function cf003LoadStats(){
+ try{
+  const [statsResponse,reviewsResponse]=await Promise.all([
+   fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.'+encodeURIComponent(CF003_PRODUCT_ID),{headers:cfHeaders}),
+   fetch(CF_SUPABASE_URL+'/rest/v1/product_reviews?select=rating&product_id=eq.'+encodeURIComponent(CF003_PRODUCT_ID),{headers:cfHeaders})
+  ]);
+  if(!statsResponse.ok||!reviewsResponse.ok)throw new Error('Could not load CF-003 stats');
+  const rows=await statsResponse.json(),reviewRows=await reviewsResponse.json();
+  const stats=rows[0]||{views:0,downloads:0};
+  const count=reviewRows.length;
+  const average=count?reviewRows.reduce((sum,row)=>sum+Number(row.rating||0),0)/count:0;
+  document.getElementById('cf003-views').textContent=Number(stats.views||0).toLocaleString();
+  document.getElementById('cf003-downloads').textContent=Number(stats.downloads||0).toLocaleString();
+  document.getElementById('cf003-average').textContent=count?average.toFixed(1):'—';
+  document.getElementById('cf003-review-count').textContent=count.toLocaleString();
+ }catch(error){console.warn('CANON FORGE #003 stats:',error);}
+}
+function cf003TrackOnce(eventName){
+ const key='cf_'+eventName+'ed_v2_'+CF003_PRODUCT_ID;
+ try{
+  if(localStorage.getItem(key)==='1')return;
+  localStorage.setItem(key,'1');
+  cfRpc('track_product_event',{p_product_id:CF003_PRODUCT_ID,p_event:eventName}).then(cf003LoadStats).catch(error=>{
+   console.warn('CANON FORGE #003 event tracking:',error);
+   localStorage.removeItem(key);
+  });
+ }catch(error){console.warn('CANON FORGE #003 local tracking:',error);}
+}
+document.querySelector('[data-cf-details="CF-003"]').addEventListener('click',event=>{
+ event.preventDefault();cfOpenProductDetails('cf003');cf003TrackOnce('view');
+});
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[data-cf-download="CF-003"]');
+ if(link)cf003TrackOnce('download');
+},true);
+
+let cf003SelectedRating=0;
+const cf003RatingButtons=[...document.querySelectorAll('#cf003-details [data-rating-003]')];
+function cf003RenderRating(){
+ cf003RatingButtons.forEach(button=>{
+  const value=Number(button.getAttribute('data-rating-003'));
+  button.classList.toggle('selected',value<=cf003SelectedRating);
+  button.setAttribute('aria-pressed',String(value===cf003SelectedRating));
+ });
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#cf003-details [data-rating-003]');
+ if(!button||button.disabled)return;
+ event.preventDefault();event.stopPropagation();
+ cf003SelectedRating=Number(button.getAttribute('data-rating-003'));
+ cf003RenderRating();
+ const lang=cf003GlobalLanguage.value;
+ document.getElementById('cf003-review-message').textContent=({es:'Has seleccionado '+cf003SelectedRating+' de 5 estrellas.',en:'You selected '+cf003SelectedRating+' out of 5 stars.',pt:'Você selecionou '+cf003SelectedRating+' de 5 estrelas.'}[lang]);
+},true);
+cf003RenderRating();
+const CF003_REVIEW_KEY='cf003_review_submitted_v1';
+const cf003ReviewSubmit=document.getElementById('cf003-submit-review');
+cf003ReviewSubmit.addEventListener('click',async()=>{
+ const msg=document.getElementById('cf003-review-message');
+ if(localStorage.getItem(CF003_REVIEW_KEY)){msg.textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[cf003GlobalLanguage.value]);return;}
+ if(!cf003SelectedRating){msg.textContent=({es:'Primero selecciona una valoración.',en:'Select a rating first.',pt:'Primeiro selecione uma avaliação.'}[cf003GlobalLanguage.value]);return;}
+ cf003ReviewSubmit.disabled=true;
+ try{
+  await cfRpc('submit_product_review',{p_product_id:CF003_PRODUCT_ID,p_rating:cf003SelectedRating});
+  localStorage.setItem(CF003_REVIEW_KEY,'1');
+  msg.textContent=({es:'¡Gracias! Tu valoración fue enviada.',en:'Thank you! Your rating was submitted.',pt:'Obrigado! Sua avaliação foi enviada.'}[cf003GlobalLanguage.value]);
+  cf003RatingButtons.forEach(button=>button.disabled=true);
+  cf003LoadStats();
+ }catch(error){
+  console.error('CANON FORGE #003 review:',error);
+  msg.textContent=({es:'No se pudo enviar. Inténtalo de nuevo más tarde.',en:'Could not submit. Please try again later.',pt:'Não foi possível enviar. Tente novamente mais tarde.'}[cf003GlobalLanguage.value]);
+  cf003ReviewSubmit.disabled=false;
+ }
+});
+if(localStorage.getItem(CF003_REVIEW_KEY)){
+ document.getElementById('cf003-review-message').textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[cf003GlobalLanguage.value]);
+ cf003RatingButtons.forEach(button=>button.disabled=true);
+ cf003ReviewSubmit.disabled=true;
+}
+cf003LoadStats();
