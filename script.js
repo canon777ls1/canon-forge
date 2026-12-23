@@ -34,7 +34,14 @@ document.querySelectorAll('[data-close-details]').forEach(button=>button.addEven
   const panel=button.closest('.details');
   if(!panel)return;
   panel.classList.remove('is-open');
-  document.getElementById('catalogo').scrollIntoView({behavior:'smooth',block:'start'});
+  // Return to the exact product card whose details were being viewed.
+  const productNumber=panel.id.replace('cf','').replace('-details','');
+  const productCode='CF-'+productNumber.padStart(3,'0');
+  const trigger=productNumber==='001'
+    ? document.querySelector('.product-actions .text-link[href="#cf001-details"]')
+    : document.querySelector('[data-cf-details="'+productCode+'"]');
+  const productCard=trigger?.closest('.product');
+  (productCard||document.getElementById('catalogo')).scrollIntoView({behavior:'smooth',block:'center'});
 }));
 function cfOpenProductDetails(productId){
   document.querySelectorAll('.details').forEach(panel=>{
