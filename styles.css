@@ -31,3 +31,25 @@
 
 /* Visible selected-language status in products 002, 004 and 005. */
 .details .cf-selected-language{display:block;flex-basis:100%;width:100%;margin:8px 0 0;color:#d4b5f5;font-size:10px;font-weight:800;letter-spacing:.2px;}
+
+/* CANON FORGE launch polish: honest metrics, gallery placeholders, and mobile touch targets. */
+.cf-live-stats{display:none}
+.cf-live-stats.is-visible{display:grid}
+.product-license-note{margin:11px 0 0!important;color:#877d91!important;font-size:9px!important;line-height:1.65!important}
+.gallery-placeholder{min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;border:1px dashed #554269;background:linear-gradient(145deg,#151020,#0b0911);text-align:center}
+.gallery-placeholder>span{font-size:38px;line-height:1;color:#a77bd2;opacity:.85}
+.gallery-placeholder p{max-width:360px;margin:0;color:#9c91a8;font-size:10px;line-height:1.8}
+.license-footer-note{color:#a88ac7!important}
+.footer-links{display:flex;align-items:center;gap:16px}
+.footer-links a{color:#c8a7eb;text-decoration:underline;text-underline-offset:3px;font-size:9px}
+.footer-links a:hover{color:#fff}
+.details{scroll-margin-top:100px}
+.product{scroll-margin-top:100px}
+@media(max-width:700px){
+ .product-actions{align-items:stretch}
+ .product-actions .btn{width:100%;min-height:48px}
+ .product-actions .text-link{min-height:42px}
+ .product-license-note{width:100%}
+ .gallery-placeholder{min-height:160px}
+ .footer-links{gap:20px}
+}
