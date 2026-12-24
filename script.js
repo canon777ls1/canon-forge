@@ -471,7 +471,7 @@ cf004Buttons.forEach(button=>button.addEventListener('click',event=>{
  if(button.disabled)return;
  cf004Rating=Number(button.getAttribute('data-rating-004'));
  cf004RenderRating();
- const lang=cf004Lang.value;
+ const lang=document.getElementById('language').value;
  document.getElementById('cf004-review-message').textContent=({
   es:'Has seleccionado '+cf004Rating+' de 5 estrellas.',
   en:'You selected '+cf004Rating+' out of 5 stars.',
@@ -482,14 +482,14 @@ cf004RenderRating();
 const CF004_REVIEW_KEY='cf004_review_submitted_v1';
 const cf004Submit=document.getElementById('cf004-submit-review');
 cf004Submit.addEventListener('click',async()=>{
- const msg=document.getElementById('cf004-review-message'),l=cf004Lang.value;
+ const msg=document.getElementById('cf004-review-message'),l=document.getElementById('language').value;
  if(localStorage.getItem(CF004_REVIEW_KEY)){msg.textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[l]);return;}
  if(!cf004Rating){msg.textContent=({es:'Primero selecciona una valoración.',en:'Select a rating first.',pt:'Primeiro selecione uma avaliação.'}[l]);return;}
  cf004Submit.disabled=true;
  try{await cfRpc('submit_product_review',{p_product_id:CF004_PRODUCT_ID,p_rating:cf004Rating});localStorage.setItem(CF004_REVIEW_KEY,'1');msg.textContent=({es:'¡Gracias! Tu valoración fue enviada.',en:'Thank you! Your rating was submitted.',pt:'Obrigado! Sua avaliação foi enviada.'}[l]);cf004Buttons.forEach(b=>b.disabled=true);cf004LoadStats();}
  catch(e){console.error('CF-004 review:',e);msg.textContent=({es:'No se pudo enviar. Inténtalo más tarde.',en:'Could not submit. Try again later.',pt:'Não foi possível enviar. Tente novamente.'}[l]);cf004Submit.disabled=false;}
 });
-if(localStorage.getItem(CF004_REVIEW_KEY)){document.getElementById('cf004-review-message').textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[cf004Lang.value]);cf004Buttons.forEach(b=>b.disabled=true);cf004Submit.disabled=true;}
+if(localStorage.getItem(CF004_REVIEW_KEY)){document.getElementById('cf004-review-message').textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[document.getElementById('language').value]);cf004Buttons.forEach(b=>b.disabled=true);cf004Submit.disabled=true;}
 cf004LoadStats();
 
 /* CANON FORGE #005 — Professional Kits System */
