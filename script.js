@@ -204,24 +204,6 @@ function setCF002Details(lang){
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
 
-// CF-002 language controls — delegated capture handlers for reliable interaction.
-document.addEventListener('click',event=>{
- const button=event.target.closest('#cf002-details [data-detail-lang-002]');
- if(!button)return;
- event.preventDefault();
- event.stopPropagation();
- const lang=button.getAttribute('data-detail-lang-002');
- if(!Object.prototype.hasOwnProperty.call(cf002Details,lang))return;
- setCF002Details(lang);
-},true);
-
-const cf002GlobalLanguage=document.getElementById('language');
-cf002GlobalLanguage.addEventListener('change',()=>{
- const lang=cf002GlobalLanguage.value;
- if(Object.prototype.hasOwnProperty.call(cf002Details,lang))setCF002Details(lang);
-});
-setCF002Details(cf002GlobalLanguage.value);
-
 /* CANON FORGE #002 — independent product statistics and reviews */
 const CF002_PRODUCT_ID='CF-002';
 async function cf002LoadStats(){
@@ -454,18 +436,6 @@ function setCF004Details(lang){
  document.querySelectorAll('[data-detail-lang-004]').forEach(b=>{const active=b.dataset.detailLang004===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf004-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
-const cf004Lang=document.getElementById('language');
-// CF-004: bind language buttons directly to this product's detail panel.
-document.querySelectorAll('#cf004-details [data-detail-lang-004]').forEach(button=>{
- button.addEventListener('click',event=>{
-  event.preventDefault();
-  event.stopPropagation();
-  const lang=button.getAttribute('data-detail-lang-004');
-  if(Object.prototype.hasOwnProperty.call(cf004Details,lang))setCF004Details(lang);
- });
-});
-cf004Lang.addEventListener('change',()=>setCF004Details(cf004Lang.value));
-setCF004Details(cf004Lang.value);
 const CF004_PRODUCT_ID='CF-004';
 async function cf004LoadStats(){
  try{
@@ -537,27 +507,9 @@ function setCF005Details(lang){
  document.querySelectorAll('[data-detail-lang-005]').forEach(b=>{const active=b.dataset.detailLang005===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf005-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
-document.querySelectorAll('#cf005-details [data-detail-lang-005]').forEach(button=>button.addEventListener('click',event=>{
- event.preventDefault();event.stopPropagation();
- const lang=button.dataset.detailLang005;
- if(Object.prototype.hasOwnProperty.call(cf005Details,lang))setCF005Details(lang);
-}));
-document.getElementById('language').addEventListener('change',event=>setCF005Details(event.target.value));
-setCF005Details(document.getElementById('language').value);
 document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',event=>{
  event.preventDefault();cfOpenProductDetails('cf005');
 });
-
-/* Final unified language handler for products 002, 004 and 005. */
-document.addEventListener('click',event=>{
- const button=event.target.closest('#cf002-details [data-detail-lang-002],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
- if(!button)return;
- const lang=button.dataset.detailLang002||button.dataset.detailLang004||button.dataset.detailLang005;
- if(!['es','en','pt'].includes(lang))return;
- event.preventDefault();
- document.getElementById('language').value=lang;
- cfSyncAllDetailsLanguage(lang);
-},true);
 
 /* One language controller for all five detail panels. */
 function cfSyncAllDetailsLanguage(lang){
@@ -620,6 +572,21 @@ document.addEventListener('click',event=>{
  cfSyncAllDetailsLanguage(lang);
 },true);
 cfSyncAllDetailsLanguage(cfSiteLanguage.value);
+
+/* Single source of truth for all product detail language controls. */
+document.addEventListener('click',event=>{
+ const target=event.target;
+ if(!target||typeof target.closest!=='function')return;
+ const button=target.closest('#cf001-details [data-detail-lang],#cf002-details [data-detail-lang-002],#cf003-details [data-detail-lang-003],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
+ if(!button)return;
+ const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
+ if(!['es','en','pt'].includes(lang))return;
+ event.preventDefault();
+ const selector=document.getElementById('language');
+ selector.value=lang;
+ cfSyncAllDetailsLanguage(lang);
+},true);
+
 
 /* CANON FORGE #005 — statistics, downloads, and community ratings. */
 const CF005_PRODUCT_ID='CF-005';
