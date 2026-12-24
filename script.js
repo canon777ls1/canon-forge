@@ -69,6 +69,21 @@ async function cfRpc(name,payload){
   if(!response.ok)throw new Error('Supabase RPC '+name+' failed: '+response.status);
   return response;
 }
+
+/* Count each product event once per browser profile. The key persists across visits. */
+const cfTrackedEventsInFlight=new Set();
+async function cfTrackUnique(productId,eventName,refreshStats){
+ const storageKey='cf_event_once_v1_'+productId+'_'+eventName;
+ try{if(localStorage.getItem(storageKey)==='1')return false;}catch(_){}
+ if(cfTrackedEventsInFlight.has(storageKey))return false;
+ cfTrackedEventsInFlight.add(storageKey);
+ try{
+  await cfRpc('track_product_event',{p_product_id:productId,p_event:eventName});
+  try{localStorage.setItem(storageKey,'1');}catch(_){}
+  if(typeof refreshStats==='function')await refreshStats();
+  return true;
+ }finally{cfTrackedEventsInFlight.delete(storageKey);}
+}
 async function cfLoadStats(){
   try{
     const [statsResponse,reviewsResponse]=await Promise.all([
@@ -88,7 +103,7 @@ async function cfLoadStats(){
   }catch(error){console.warn('CANON FORGE stats:',error);}
 }
 async function cfTrack(eventName){
-  try{await cfRpc('track_product_event',{p_product_id:CF_PRODUCT_ID,p_event:eventName});cfLoadStats();}
+  try{await cfTrackUnique(CF_PRODUCT_ID,eventName,cfLoadStats);}
   catch(error){console.warn('CANON FORGE event tracking:',error);}
 }
 document.querySelector('.product-actions .text-link[href="#cf001-details"]').addEventListener('click',()=>cfTrack('view'));
@@ -230,10 +245,10 @@ async function cf002LoadStats(){
 document.querySelector('[data-cf-details="CF-002"]').addEventListener('click',event=>{
   event.preventDefault();
   cfOpenProductDetails('cf002');
-  cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'view'}).then(cf002LoadStats).catch(error=>console.warn('CANON FORGE #002 view:',error));
+  cfTrackUnique(CF002_PRODUCT_ID,'view',cf002LoadStats).catch(error=>console.warn('CANON FORGE #002 view:',error));
 });
 document.querySelector('[data-cf-download="CF-002"]').addEventListener('click',()=>{
-  cfRpc('track_product_event',{p_product_id:CF002_PRODUCT_ID,p_event:'download'}).then(cf002LoadStats).catch(error=>console.warn('CANON FORGE #002 download:',error));
+  cfTrackUnique(CF002_PRODUCT_ID,'download',cf002LoadStats).catch(error=>console.warn('CANON FORGE #002 download:',error));
 },true);
 
 let cf002SelectedRating=0;
@@ -369,7 +384,7 @@ async function cf003LoadStats(){
  }catch(error){console.warn('CANON FORGE #003 stats:',error);}
 }
 function cf003Track(eventName){
- cfRpc('track_product_event',{p_product_id:CF003_PRODUCT_ID,p_event:eventName}).then(cf003LoadStats).catch(error=>console.warn('CANON FORGE #003 event tracking:',error));
+ cfTrackUnique(CF003_PRODUCT_ID,eventName,cf003LoadStats).catch(error=>console.warn('CANON FORGE #003 event tracking:',error));
 }
 document.querySelector('[data-cf-details="CF-003"]').addEventListener('click',event=>{
  event.preventDefault();cfOpenProductDetails('cf003');cf003Track('view');
@@ -467,7 +482,7 @@ async function cf004LoadStats(){
  }catch(e){console.warn('CANON FORGE #004 stats:',e);}
 }
 function cf004Track(eventName){
- cfRpc('track_product_event',{p_product_id:CF004_PRODUCT_ID,p_event:eventName}).then(cf004LoadStats).catch(e=>console.warn('CANON FORGE #004 event tracking:',e));
+ cfTrackUnique(CF004_PRODUCT_ID,eventName,cf004LoadStats).catch(e=>console.warn('CANON FORGE #004 event tracking:',e));
 }
 document.querySelector('[data-cf-details="CF-004"]').addEventListener('click',e=>{e.preventDefault();cfOpenProductDetails('cf004');cf004Track('view');});
 document.addEventListener('click',e=>{if(e.target.closest('a[data-cf-download="CF-004"]'))cf004Track('download');},true);
@@ -533,15 +548,36 @@ document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',ev
  event.preventDefault();cfOpenProductDetails('cf005');
 });
 
-/* Keep the site language selector and every product detail panel in sync. */
+/* One language controller for all five detail panels. */
 function cfSyncAllDetailsLanguage(lang){
  const selected=['es','en','pt'].includes(lang)?lang:'es';
  detailLanguage=selected;
+ const labels={es:'Idioma seleccionado: Español',en:'Selected language: English',pt:'Idioma selecionado: Português (Brasil)'};
  setDetailLanguage(selected);
  if(typeof setCF002Details==='function')setCF002Details(selected);
  if(typeof setCF003Details==='function')setCF003Details(selected);
  if(typeof setCF004Details==='function')setCF004Details(selected);
  if(typeof setCF005Details==='function')setCF005Details(selected);
+ document.querySelectorAll('.details').forEach(panel=>{
+  const buttons=panel.querySelectorAll('[data-detail-lang],[data-detail-lang-002],[data-detail-lang-003],[data-detail-lang-004],[data-detail-lang-005]');
+  buttons.forEach(button=>{
+   const value=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
+   const active=value===selected;
+   button.classList.toggle('active',active);
+   button.setAttribute('aria-pressed',String(active));
+  });
+  const languageBox=panel.querySelector('.detail-language');
+  if(languageBox){
+   let indicator=languageBox.querySelector('.cf-selected-language');
+   if(!indicator){
+    indicator=document.createElement('small');
+    indicator.className='cf-selected-language';
+    languageBox.appendChild(indicator);
+   }
+   indicator.textContent=labels[selected];
+   indicator.setAttribute('aria-live','polite');
+  }
+ });
  const rated=[
   ['cf001-review-message','cf001_review_submitted_v2'],
   ['cf002-review-message','cf002_review_submitted_v1'],
@@ -560,17 +596,6 @@ function cfSyncAllDetailsLanguage(lang){
 const cfSiteLanguage=document.getElementById('language');
 cfSiteLanguage.addEventListener('change',event=>cfSyncAllDetailsLanguage(event.target.value));
 document.addEventListener('click',event=>{
- const button=event.target.closest('[data-detail-lang],[data-detail-lang-002],[data-detail-lang-003],[data-detail-lang-004],[data-detail-lang-005]');
- if(!button)return;
- const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
- if(!['es','en','pt'].includes(lang))return;
- cfSiteLanguage.value=lang;
- cfSyncAllDetailsLanguage(lang);
-},true);
-cfSyncAllDetailsLanguage(cfSiteLanguage.value);
-
-/* Unified detail-language controller: one delegated handler for all product panels. */
-document.addEventListener('click',event=>{
  const button=event.target.closest('#cf001-details [data-detail-lang],#cf002-details [data-detail-lang-002],#cf003-details [data-detail-lang-003],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
  if(!button)return;
  const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
@@ -578,8 +603,8 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  cfSiteLanguage.value=lang;
  cfSyncAllDetailsLanguage(lang);
- event.stopImmediatePropagation();
 },true);
+cfSyncAllDetailsLanguage(cfSiteLanguage.value);
 
 /* CANON FORGE #005 — statistics, downloads, and community ratings. */
 const CF005_PRODUCT_ID='CF-005';
@@ -600,7 +625,7 @@ async function cf005LoadStats(){
  }catch(error){console.warn('CANON FORGE #005 stats:',error);}
 }
 function cf005Track(eventName){
- cfRpc('track_product_event',{p_product_id:CF005_PRODUCT_ID,p_event:eventName}).then(cf005LoadStats).catch(error=>console.warn('CANON FORGE #005 event tracking:',error));
+ cfTrackUnique(CF005_PRODUCT_ID,eventName,cf005LoadStats).catch(error=>console.warn('CANON FORGE #005 event tracking:',error));
 }
 document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',()=>cf005Track('view'));
 document.addEventListener('click',event=>{
