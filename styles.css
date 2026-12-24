@@ -28,3 +28,6 @@
 
 /* Selected language label shown in every product details panel. */
 .cf-selected-language{display:block;margin-top:8px;color:#c8a4ee;font-size:10px;font-weight:700;letter-spacing:.25px}
+
+/* Visible selected-language status in products 002, 004 and 005. */
+.details .cf-selected-language{display:block;flex-basis:100%;width:100%;margin:8px 0 0;color:#d4b5f5;font-size:10px;font-weight:800;letter-spacing:.2px;}
