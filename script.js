@@ -542,6 +542,20 @@ function cfSyncAllDetailsLanguage(lang){
  if(typeof setCF003Details==='function')setCF003Details(selected);
  if(typeof setCF004Details==='function')setCF004Details(selected);
  if(typeof setCF005Details==='function')setCF005Details(selected);
+ const rated=[
+  ['cf001-review-message','cf001_review_submitted_v2'],
+  ['cf002-review-message','cf002_review_submitted_v1'],
+  ['cf003-review-message','cf003_review_submitted_v1'],
+  ['cf004-review-message','cf004_review_submitted_v1'],
+  ['cf005-review-message','cf005_review_submitted_v1']
+ ];
+ const messages={es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'};
+ rated.forEach(([elementId,key])=>{
+  if(localStorage.getItem(key)==='1'){
+   const element=document.getElementById(elementId);
+   if(element)element.textContent=messages[selected];
+  }
+ });
 }
 const cfSiteLanguage=document.getElementById('language');
 cfSiteLanguage.addEventListener('change',event=>cfSyncAllDetailsLanguage(event.target.value));
