@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /downloads/
+
+Sitemap: https://canon777ls1.github.io/canon-forge/sitemap.xml
