@@ -25,3 +25,6 @@
 .plugins-code span,.plugins-code small{font-size:7px;font-weight:900;letter-spacing:1.5px}
 .plugins-code strong{font:700 52px 'Space Grotesk';color:#c69af4;text-shadow:0 0 24px #a66cff66}
 @media(max-width:700px){.plugins-section{padding-top:8px}.plugins-count{margin-top:18px}.plugins-empty{grid-template-columns:1fr;gap:18px;padding:25px 22px}.plugins-emblem{width:82px;height:82px}.plugins-emblem span{font-size:30px}.plugins-code{display:none}}
+
+/* Selected language label shown in every product details panel. */
+.cf-selected-language{display:block;margin-top:8px;color:#c8a4ee;font-size:10px;font-weight:700;letter-spacing:.25px}
