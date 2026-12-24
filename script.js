@@ -1,4 +1,4 @@
-const copy={es:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Gratis',navAbout:'Nosotros',heroTitle:'Construye algo <span>legendario.</span>',heroText:'Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.',heroButton:'Explorar productos',catalogTitle:'Catálogo destacado',all:'Todos',builds:'Construcciones',tools:'Herramientas',p001Short:'Menú principal profesional para servidores Minecraft, creado con CommandPanels. Diseño oscuro en negro y morado, accesos directos y sección de perfil.',p002Short:'Configuración de tiendas para EconomyShopGUI con categorías organizadas para servidores Minecraft. Incluye archivos, documentación, guía rápida y licencia en español, inglés y portugués brasileño.',p003Short:'Menú profesional de trabajos para Minecraft, creado con DeluxeMenus e integrado con Jobs Reborn. Incluye 11 profesiones, estadísticas del jugador y opciones para gestionar sus trabajos.',p004Short:'Menú profesional de perfil para servidores Minecraft, creado con DeluxeMenus. Consulta información y estadísticas del jugador desde una interfaz personalizada.',p005Short:"Sistema profesional de kits para servidores Minecraft con PlayerKits 2. Incluye seis kits configurados, menú de selección, vistas previas y tiempos de espera.",download:'Descargar gratis (.ZIP)',viewDetails:'Ver detalles',previewTitle:'Vista previa del menú',detailsTitle:'Professional Main Menu',detailsLead:'Un menú principal elegante y funcional para presentar las opciones más importantes de tu servidor desde una interfaz de inventario de Minecraft.',featuresTitle:'Características',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',detailLanguageLabel:'Ver ficha en',hideDetails:'Ocultar detalles',freeEyebrow:'EMPIEZA SIN COSTO',freeTitle:'Recursos gratuitos',freeText:'Descarga recursos gratuitos de CANON FORGE y equipa tu servidor con herramientas y diseños nuevos.',aboutTitle:'Forjado para creadores.',aboutText:'CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.',pluginsTitle:'Plugins originales',pluginsIntro:'Complementos creados por CANON FORGE para ampliar las posibilidades de tu servidor Minecraft.',pluginsCount:'PROYECTOS EN DESARROLLO',pluginsEmptyTitle:'Estamos forjando algo nuevo.',pluginsEmptyText:'Próximamente encontrarás aquí plugins originales desarrollados por CANON FORGE. Cada publicación incluirá información, compatibilidad, documentación y descarga.',pluginsStatus:'PRÓXIMAMENTE'},en:{navCatalog:'Catalog',navPlugins:'Plugins',navFree:'Free',navAbout:'About',heroTitle:'Build something <span>legendary.</span>',heroText:'Arenas, maps and digital tools to take your Minecraft server to the next level.',heroButton:'Explore products',catalogTitle:'Featured catalog',all:'All',builds:'Builds',tools:'Tools',p001Short:'A professional main menu for Minecraft servers, built with CommandPanels. Dark black-and-purple design, quick links and a player profile section.',p002Short:'An EconomyShopGUI shop configuration with organized categories for Minecraft servers. Includes configuration files, documentation, a quick-start guide and a license in Spanish, English and Brazilian Portuguese.',p003Short:'A professional Minecraft jobs menu built with DeluxeMenus and integrated with Jobs Reborn. Includes 11 jobs, player statistics, and job management options.',p005Short:"A professional kits system for Minecraft servers using PlayerKits 2. Includes six configured kits, a selection menu, previews, and cooldowns.",download:'Download free (.ZIP)',viewDetails:'View details',previewTitle:'Menu preview',detailsTitle:'Professional Main Menu',detailsLead:'An elegant, functional main menu to present your server’s most important options through a Minecraft inventory interface.',featuresTitle:'Features',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',detailLanguageLabel:'View details in',hideDetails:'Hide details',freeEyebrow:'GET STARTED FOR FREE',freeTitle:'Free resources',freeText:'Download free CANON FORGE resources and equip your server with new tools and designs.',aboutTitle:'Forged for creators.',aboutText:'CANON FORGE creates original digital resources for the Minecraft community: maps, arenas, builds and server tools.',pluginsTitle:'Original plugins',pluginsIntro:'Add-ons created by CANON FORGE to expand the possibilities of your Minecraft server.',pluginsCount:'PROJECTS IN DEVELOPMENT',pluginsEmptyTitle:'We are forging something new.',pluginsEmptyText:'Original plugins developed by CANON FORGE will be available here soon. Each release will include details, compatibility, documentation and a download.',pluginsStatus:'COMING SOON'},pt:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Grátis',navAbout:'Sobre',heroTitle:'Construa algo <span>lendário.</span>',heroText:'Arenas, mapas e ferramentas digitais para levar seu servidor Minecraft ao próximo nível.',heroButton:'Explorar produtos',catalogTitle:'Catálogo em destaque',all:'Todos',builds:'Construções',tools:'Ferramentas',p001Short:'Menu principal profissional para servidores Minecraft, criado com CommandPanels. Visual escuro em preto e roxo, atalhos e seção de perfil.',p002Short:'Configuração de lojas para EconomyShopGUI com categorias organizadas para servidores Minecraft. Inclui arquivos, documentação, guia rápido e licença em espanhol, inglês e português brasileiro.',p003Short:'Menu profissional de profissões para Minecraft, criado com DeluxeMenus e integrado ao Jobs Reborn. Inclui 11 profissões, estatísticas do jogador e opções para gerenciar suas profissões.',p005Short:"Sistema profissional de kits para servidores Minecraft com PlayerKits 2. Inclui seis kits configurados, menu de seleção, prévias e tempos de espera.",download:'Baixar grátis (.ZIP)',viewDetails:'Ver detalhes',previewTitle:'Prévia do menu',detailsTitle:'Professional Main Menu',detailsLead:'Um menu principal elegante e funcional para apresentar as opções mais importantes do seu servidor em uma interface de inventário do Minecraft.',featuresTitle:'Recursos',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',detailLanguageLabel:'Ver detalhes em',hideDetails:'Ocultar detalhes',freeEyebrow:'COMECE SEM CUSTO',freeTitle:'Recursos gratuitos',freeText:'Baixe recursos gratuitos da CANON FORGE e equipe seu servidor com novas ferramentas e designs.',aboutTitle:'Forjado para criadores.',aboutText:'A CANON FORGE cria recursos digitais originais para a comunidade Minecraft: mapas, arenas, construções e ferramentas para servidores.',pluginsTitle:'Plugins originais',pluginsIntro:'Complementos criados pela CANON FORGE para ampliar as possibilidades do seu servidor Minecraft.',pluginsCount:'PROJETOS EM DESENVOLVIMENTO',pluginsEmptyTitle:'Estamos forjando algo novo.',pluginsEmptyText:'Em breve você encontrará aqui plugins originais desenvolvidos pela CANON FORGE. Cada lançamento incluirá informações, compatibilidade, documentação e download.',pluginsStatus:'EM BREVE'}};
+const copy={es:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Gratis',navAbout:'Nosotros',heroTitle:'Construye algo <span>legendario.</span>',heroText:'Arenas, mapas y herramientas digitales para llevar tu servidor de Minecraft al siguiente nivel.',heroButton:'Explorar productos',catalogTitle:'Catálogo destacado',all:'Todos',builds:'Construcciones',tools:'Herramientas',p001Short:'Menú principal profesional para servidores Minecraft, creado con CommandPanels. Diseño oscuro en negro y morado, accesos directos y sección de perfil.',p002Short:'Configuración de tiendas para EconomyShopGUI con categorías organizadas para servidores Minecraft. Incluye archivos, documentación, guía rápida y licencia en español, inglés y portugués brasileño.',p003Short:'Menú profesional de trabajos para Minecraft, creado con DeluxeMenus e integrado con Jobs Reborn. Incluye 11 profesiones, estadísticas del jugador y opciones para gestionar sus trabajos.',p004Short:'Menú profesional de perfil para servidores Minecraft, creado con DeluxeMenus. Consulta información y estadísticas del jugador desde una interfaz personalizada.',p005Short:"Sistema profesional de kits para servidores Minecraft con PlayerKits 2. Incluye seis kits configurados, menú de selección, vistas previas y tiempos de espera.",download:'Descargar gratis (.ZIP)',viewDetails:'Ver detalles',previewTitle:'Vista previa del menú',detailsTitle:'Professional Main Menu',detailsLead:'Un menú principal elegante y funcional para presentar las opciones más importantes de tu servidor desde una interfaz de inventario de Minecraft.',featuresTitle:'Características',requirementsTitle:'Requisitos',installTitle:'Instalación rápida',descriptionTitle:'Descripción del recurso',detailLanguageLabel:'Ver ficha en',hideDetails:'Ocultar detalles',freeEyebrow:'EMPIEZA SIN COSTO',freeTitle:'Recursos gratuitos',freeText:'Descarga recursos gratuitos de CANON FORGE y equipa tu servidor con herramientas y diseños nuevos.',aboutTitle:'Forjado para creadores.',aboutText:'CANON FORGE crea recursos digitales originales para la comunidad de Minecraft: mapas, arenas, construcciones y herramientas para servidores.',pluginsTitle:'Plugins originales',pluginsIntro:'Complementos creados por CANON FORGE para ampliar las posibilidades de tu servidor Minecraft.',pluginsCount:'PROYECTOS EN DESARROLLO',pluginsEmptyTitle:'Estamos forjando algo nuevo.',pluginsEmptyText:'Próximamente encontrarás aquí plugins originales desarrollados por CANON FORGE. Cada publicación incluirá información, compatibilidad, documentación y descarga.',pluginsStatus:'PRÓXIMAMENTE'},en:{navCatalog:'Catalog',navPlugins:'Plugins',navFree:'Free',navAbout:'About',heroTitle:'Build something <span>legendary.</span>',heroText:'Arenas, maps and digital tools to take your Minecraft server to the next level.',heroButton:'Explore products',catalogTitle:'Featured catalog',all:'All',builds:'Builds',tools:'Tools',p001Short:'A professional main menu for Minecraft servers, built with CommandPanels. Dark black-and-purple design, quick links and a player profile section.',p002Short:'An EconomyShopGUI shop configuration with organized categories for Minecraft servers. Includes configuration files, documentation, a quick-start guide and a license in Spanish, English and Brazilian Portuguese.',p003Short:'A professional Minecraft jobs menu built with DeluxeMenus and integrated with Jobs Reborn. Includes 11 jobs, player statistics, and job management options.',p004Short:'A professional player profile menu for Minecraft servers, built with DeluxeMenus. View player information and statistics through a custom interface.',p005Short:"A professional kits system for Minecraft servers using PlayerKits 2. Includes six configured kits, a selection menu, previews, and cooldowns.",download:'Download free (.ZIP)',viewDetails:'View details',previewTitle:'Menu preview',detailsTitle:'Professional Main Menu',detailsLead:'An elegant, functional main menu to present your server’s most important options through a Minecraft inventory interface.',featuresTitle:'Features',requirementsTitle:'Requirements',installTitle:'Quick installation',descriptionTitle:'Resource description',detailLanguageLabel:'View details in',hideDetails:'Hide details',freeEyebrow:'GET STARTED FOR FREE',freeTitle:'Free resources',freeText:'Download free CANON FORGE resources and equip your server with new tools and designs.',aboutTitle:'Forged for creators.',aboutText:'CANON FORGE creates original digital resources for the Minecraft community: maps, arenas, builds and server tools.',pluginsTitle:'Original plugins',pluginsIntro:'Add-ons created by CANON FORGE to expand the possibilities of your Minecraft server.',pluginsCount:'PROJECTS IN DEVELOPMENT',pluginsEmptyTitle:'We are forging something new.',pluginsEmptyText:'Original plugins developed by CANON FORGE will be available here soon. Each release will include details, compatibility, documentation and a download.',pluginsStatus:'COMING SOON'},pt:{navCatalog:'Catálogo',navPlugins:'Plugins',navFree:'Grátis',navAbout:'Sobre',heroTitle:'Construa algo <span>lendário.</span>',heroText:'Arenas, mapas e ferramentas digitais para levar seu servidor Minecraft ao próximo nível.',heroButton:'Explorar produtos',catalogTitle:'Catálogo em destaque',all:'Todos',builds:'Construções',tools:'Ferramentas',p001Short:'Menu principal profissional para servidores Minecraft, criado com CommandPanels. Visual escuro em preto e roxo, atalhos e seção de perfil.',p002Short:'Configuração de lojas para EconomyShopGUI com categorias organizadas para servidores Minecraft. Inclui arquivos, documentação, guia rápido e licença em espanhol, inglês e português brasileiro.',p003Short:'Menu profissional de profissões para Minecraft, criado com DeluxeMenus e integrado ao Jobs Reborn. Inclui 11 profissões, estatísticas do jogador e opções para gerenciar suas profissões.',p004Short:'Menu profissional de perfil para servidores Minecraft, criado com DeluxeMenus. Consulte informações e estatísticas do jogador em uma interface personalizada.',p005Short:"Sistema profissional de kits para servidores Minecraft com PlayerKits 2. Inclui seis kits configurados, menu de seleção, prévias e tempos de espera.",download:'Baixar grátis (.ZIP)',viewDetails:'Ver detalhes',previewTitle:'Prévia do menu',detailsTitle:'Professional Main Menu',detailsLead:'Um menu principal elegante e funcional para apresentar as opções mais importantes do seu servidor em uma interface de inventário do Minecraft.',featuresTitle:'Recursos',requirementsTitle:'Requisitos',installTitle:'Instalação rápida',descriptionTitle:'Descrição do recurso',detailLanguageLabel:'Ver detalhes em',hideDetails:'Ocultar detalhes',freeEyebrow:'COMECE SEM CUSTO',freeTitle:'Recursos gratuitos',freeText:'Baixe recursos gratuitos da CANON FORGE e equipe seu servidor com novas ferramentas e designs.',aboutTitle:'Forjado para criadores.',aboutText:'A CANON FORGE cria recursos digitais originais para a comunidade Minecraft: mapas, arenas, construções e ferramentas para servidores.',pluginsTitle:'Plugins originais',pluginsIntro:'Complementos criados pela CANON FORGE para ampliar as possibilidades do seu servidor Minecraft.',pluginsCount:'PROJETOS EM DESENVOLVIMENTO',pluginsEmptyTitle:'Estamos forjando algo novo.',pluginsEmptyText:'Em breve você encontrará aqui plugins originais desenvolvidos pela CANON FORGE. Cada lançamento incluirá informações, compatibilidade, documentação e download.',pluginsStatus:'EM BREVE'}};
 const lists={es:{features:['Interfaz de inventario de 6 filas.','Diseño negro y morado.','Accesos directos a funciones del servidor.','Sección de perfil del jugador.','Enlace de Discord configurable.','Botón para cerrar el menú.','Archivos, documentación y licencia en 3 idiomas.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Plugins requeridos por los comandos que decidas usar.'],install:['Extrae el archivo ZIP.','Elige solo una configuración de idioma.','Coloca el YAML en la carpeta de CommandPanels.','Configura tu enlace de Discord y revisa los comandos.','Recarga CommandPanels y prueba el menú.']},en:{features:['6-row inventory interface.','Black and purple design.','Shortcuts to server features.','Player profile section.','Configurable Discord link.','Menu close button.','Files, documentation and license in 3 languages.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Any plugins required by the commands you choose to use.'],install:['Extract the ZIP archive.','Choose only one language configuration.','Place the YAML file in the CommandPanels folder.','Set your Discord link and review the commands.','Reload CommandPanels and test the menu.']},pt:{features:['Interface de inventário com 6 fileiras.','Design preto e roxo.','Atalhos para funções do servidor.','Seção de perfil do jogador.','Link do Discord configurável.','Botão para fechar o menu.','Arquivos, documentação e licença em 3 idiomas.'],requirements:['Minecraft Java Edition 1.21.','Paper.','CommandPanels 3.21.5.','Plugins exigidos pelos comandos que você decidir usar.'],install:['Extraia o arquivo ZIP.','Escolha apenas uma configuração de idioma.','Coloque o YAML na pasta do CommandPanels.','Configure seu link do Discord e revise os comandos.','Recarregue o CommandPanels e teste o menu.']}};
 const descriptions={
 es:'CANON FORGE #001 — Professional Main Menu es un recurso de menú principal para servidores Minecraft que utilizan CommandPanels. La configuración ofrece una interfaz de inventario de 6 filas con diseño negro y morado, accesos directos a funciones del servidor, sección de perfil del jugador, enlace de Discord configurable y botón para cerrar el menú. El paquete incluye tres configuraciones YAML (español, inglés y portugués brasileño), guías de inicio rápido, documentación y licencias en los tres idiomas. Utiliza solo una configuración de idioma a la vez y personaliza los comandos y la invitación de Discord para tu servidor.',
@@ -9,7 +9,6 @@ let detailLanguage='es';
 function setDetailLanguage(lang){
   detailLanguage=lang;
   const t=copy[lang];
-  document.querySelector('#cf001-details [data-i18n="detailLanguageLabel"]').textContent=t.detailLanguageLabel;
   document.querySelector('#cf001-details [data-close-details]').innerHTML=t.hideDetails+' <span aria-hidden="true">×</span>';
   document.querySelector('#cf001-details [data-i18n="detailsTitle"]').textContent=t.detailsTitle;
   document.querySelector('#cf001-details [data-i18n="detailsLead"]').textContent=t.detailsLead;
@@ -28,7 +27,6 @@ function setLanguage(lang){
     const key=el.dataset.i18n;
     if(copy[lang][key])el.innerHTML=copy[lang][key];
   });
-  setDetailLanguage(detailLanguage);
 }
 document.querySelectorAll('[data-close-details]').forEach(button=>button.addEventListener('click',()=>{
   const panel=button.closest('.details');
@@ -57,7 +55,7 @@ document.querySelector('.product-actions .text-link[href="#cf001-details"]').add
   e.preventDefault();
   cfOpenProductDetails('cf001');
 });
-document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.querySelectorAll('[data-detail-lang]').forEach(button=>button.addEventListener('click',()=>{setDetailLanguage(button.dataset.detailLang);document.querySelectorAll('[data-detail-lang]').forEach(b=>b.classList.toggle('active',b===button));}));setLanguage('es');
+setLanguage('es');
 
 /* CANON FORGE Supabase integration — public browser key only */
 const CF_SUPABASE_URL='https://iiswpdzbvjnddormegju.supabase.co';
@@ -193,13 +191,6 @@ function setCF002Details(lang){
  document.getElementById('cf002-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf002-full-description').textContent=d.description;
  document.getElementById('cf002-note').textContent=d.note;
- document.getElementById('cf002-language-label').textContent=({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]||'Ver ficha en');
- document.querySelector('#cf002-details .detail-language-buttons').setAttribute('aria-label',({es:'Idioma de la ficha',en:'Details language',pt:'Idioma dos detalhes'}[lang]||'Idioma de la ficha'));
- document.querySelectorAll('[data-detail-lang-002]').forEach(button=>{
-  const selected=button.getAttribute('data-detail-lang-002')===lang;
-  button.classList.toggle('active',selected);
-  button.setAttribute('aria-pressed',String(selected));
-});
  document.querySelector('#cf002-details [data-close-details]').setAttribute('aria-label',({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles'));
  document.querySelector('#cf002-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]||'Ocultar detalles')+' <span aria-hidden="true">×</span>';
 }
@@ -327,25 +318,11 @@ function setCF003Details(lang){
  document.getElementById('cf003-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf003-full-description').textContent=d.description;
  document.getElementById('cf003-note').textContent=d.note;
- document.getElementById('cf003-language-label').textContent=({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]);
- document.querySelectorAll('[data-detail-lang-003]').forEach(button=>{
-  const selected=button.getAttribute('data-detail-lang-003')===lang;
-  button.classList.toggle('active',selected);
-  button.setAttribute('aria-pressed',String(selected));
- });
  document.querySelector('#cf003-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
  document.querySelector('#cf003-details [data-close-details]').setAttribute('aria-label',({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang]));
 }
 const cf003GlobalLanguage=document.getElementById('language');
-document.addEventListener('click',event=>{
- const button=event.target.closest('#cf003-details [data-detail-lang-003]');
- if(!button)return;
- event.preventDefault();event.stopPropagation();
- const lang=button.getAttribute('data-detail-lang-003');
- if(Object.prototype.hasOwnProperty.call(cf003Details,lang))setCF003Details(lang);
-},true);
-cf003GlobalLanguage.addEventListener('change',()=>setCF003Details(cf003GlobalLanguage.value));
-setCF003Details(cf003GlobalLanguage.value);
+
 
 const CF003_PRODUCT_ID='CF-003';
 async function cf003LoadStats(){
@@ -429,11 +406,10 @@ pt:{title:'Professional Profile Menu',lead:'Um menu de perfil para exibir inform
 };
 function setCF004Details(lang){
  const d=cf004Details[lang]||cf004Details.es;
- for(const [id,value] of Object.entries({'detail-title':d.title,'detail-lead':d.lead,'features-title':d.featuresTitle,'requirements-title':d.requirementsTitle,'install-title':d.installTitle,'description-title':d.descriptionTitle,'preview-title':d.previewTitle,'full-description':d.description,'note':d.note,'language-label':({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang])}))document.getElementById('cf004-'+id).textContent=value;
+ for(const [id,value] of Object.entries({'detail-title':d.title,'detail-lead':d.lead,'features-title':d.featuresTitle,'requirements-title':d.requirementsTitle,'install-title':d.installTitle,'description-title':d.descriptionTitle,'preview-title':d.previewTitle,'full-description':d.description,'note':d.note}))document.getElementById('cf004-'+id).textContent=value;
  document.getElementById('cf004-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf004-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf004-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
- document.querySelectorAll('[data-detail-lang-004]').forEach(b=>{const active=b.getAttribute('data-detail-lang-004')===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf004-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
 const CF004_PRODUCT_ID='CF-004';
@@ -500,51 +476,25 @@ const cf005Details={
 };
 function setCF005Details(lang){
  const d=cf005Details[lang]||cf005Details.es;
- for(const [id,value] of Object.entries({'detail-title':d.title,'detail-lead':d.lead,'features-title':d.featuresTitle,'requirements-title':d.requirementsTitle,'install-title':d.installTitle,'description-title':d.descriptionTitle,'preview-title':d.previewTitle,'full-description':d.description,'language-label':({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]),'review-title':({es:'Valora este recurso',en:'Rate this resource',pt:'Avalie este recurso'}[lang]),'review-message':({es:'Selecciona de 1 a 5 estrellas para dejar tu valoración.',en:'Select 1 to 5 stars to rate this resource.',pt:'Selecione de 1 a 5 estrelas para avaliar este recurso.'}[lang])}))document.getElementById('cf005-'+id).textContent=value;
+ for(const [id,value] of Object.entries({'detail-title':d.title,'detail-lead':d.lead,'features-title':d.featuresTitle,'requirements-title':d.requirementsTitle,'install-title':d.installTitle,'description-title':d.descriptionTitle,'preview-title':d.previewTitle,'full-description':d.description,'review-title':({es:'Valora este recurso',en:'Rate this resource',pt:'Avalie este recurso'}[lang]),'review-message':({es:'Selecciona de 1 a 5 estrellas para dejar tu valoración.',en:'Select 1 to 5 stars to rate this resource.',pt:'Selecione de 1 a 5 estrelas para avaliar este recurso.'}[lang])}))document.getElementById('cf005-'+id).textContent=value;
  document.getElementById('cf005-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf005-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf005-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
- document.querySelectorAll('[data-detail-lang-005]').forEach(b=>{const active=b.getAttribute('data-detail-lang-005')===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf005-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
 document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',event=>{
  event.preventDefault();cfOpenProductDetails('cf005');
 });
 
-/* One language controller for all five detail panels. */
+/* One global language selector controls all five product detail panels. */
 function cfSyncAllDetailsLanguage(lang){
  const selected=['es','en','pt'].includes(lang)?lang:'es';
  detailLanguage=selected;
- const labels={es:'Idioma seleccionado: Español',en:'Selected language: English',pt:'Idioma selecionado: Português (Brasil)'};
- ['cf002','cf004','cf005'].forEach(id=>{
-  const status=document.getElementById(id+'-selected-language');
-  if(status)status.textContent=labels[selected];
- });
  setDetailLanguage(selected);
- if(typeof setCF002Details==='function')setCF002Details(selected);
- if(typeof setCF003Details==='function')setCF003Details(selected);
- if(typeof setCF004Details==='function')setCF004Details(selected);
- if(typeof setCF005Details==='function')setCF005Details(selected);
- document.querySelectorAll('.details').forEach(panel=>{
-  const buttons=panel.querySelectorAll('[data-detail-lang],[data-detail-lang-002],[data-detail-lang-003],[data-detail-lang-004],[data-detail-lang-005]');
-  buttons.forEach(button=>{
-   const value=button.getAttribute('data-detail-lang')||button.getAttribute('data-detail-lang-002')||button.getAttribute('data-detail-lang-003')||button.getAttribute('data-detail-lang-004')||button.getAttribute('data-detail-lang-005');
-   const active=value===selected;
-   button.classList.toggle('active',active);
-   button.setAttribute('aria-pressed',String(active));
-  });
-  const languageBox=panel.querySelector('.detail-language');
-  if(languageBox){
-   let indicator=languageBox.querySelector('.cf-selected-language');
-   if(!indicator){
-    indicator=document.createElement('small');
-    indicator.className='cf-selected-language';
-    languageBox.appendChild(indicator);
-   }
-   indicator.textContent=labels[selected];
-   indicator.setAttribute('aria-live','polite');
-  }
- });
+ setCF002Details(selected);
+ setCF003Details(selected);
+ setCF004Details(selected);
+ setCF005Details(selected);
  const rated=[
   ['cf001-review-message','cf001_review_submitted_v2'],
   ['cf002-review-message','cf002_review_submitted_v1'],
@@ -561,18 +511,11 @@ function cfSyncAllDetailsLanguage(lang){
  });
 }
 const cfSiteLanguage=document.getElementById('language');
-cfSiteLanguage.addEventListener('change',event=>cfSyncAllDetailsLanguage(event.target.value));
-document.addEventListener('click',event=>{
- const button=event.target.closest('#cf001-details [data-detail-lang],#cf002-details [data-detail-lang-002],#cf003-details [data-detail-lang-003],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
- if(!button)return;
- const lang=button.getAttribute('data-detail-lang')||button.getAttribute('data-detail-lang-002')||button.getAttribute('data-detail-lang-003')||button.getAttribute('data-detail-lang-004')||button.getAttribute('data-detail-lang-005');
- if(!['es','en','pt'].includes(lang))return;
- event.preventDefault();
- cfSiteLanguage.value=lang;
- cfSyncAllDetailsLanguage(lang);
-},true);
+cfSiteLanguage.addEventListener('change',event=>{
+ setLanguage(event.target.value);
+ cfSyncAllDetailsLanguage(event.target.value);
+});
 cfSyncAllDetailsLanguage(cfSiteLanguage.value);
-
 
 
 /* CANON FORGE #005 — statistics, downloads, and community ratings. */
