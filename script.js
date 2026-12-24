@@ -573,19 +573,6 @@ document.addEventListener('click',event=>{
 },true);
 cfSyncAllDetailsLanguage(cfSiteLanguage.value);
 
-/* Single source of truth for all product detail language controls. */
-document.addEventListener('click',event=>{
- const target=event.target;
- if(!target||typeof target.closest!=='function')return;
- const button=target.closest('#cf001-details [data-detail-lang],#cf002-details [data-detail-lang-002],#cf003-details [data-detail-lang-003],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
- if(!button)return;
- const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
- if(!['es','en','pt'].includes(lang))return;
- event.preventDefault();
- const selector=document.getElementById('language');
- selector.value=lang;
- cfSyncAllDetailsLanguage(lang);
-},true);
 
 
 /* CANON FORGE #005 — statistics, downloads, and community ratings. */
