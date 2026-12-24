@@ -548,11 +548,26 @@ document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',ev
  event.preventDefault();cfOpenProductDetails('cf005');
 });
 
+/* Final unified language handler for products 002, 004 and 005. */
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#cf002-details [data-detail-lang-002],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
+ if(!button)return;
+ const lang=button.dataset.detailLang002||button.dataset.detailLang004||button.dataset.detailLang005;
+ if(!['es','en','pt'].includes(lang))return;
+ event.preventDefault();
+ document.getElementById('language').value=lang;
+ cfSyncAllDetailsLanguage(lang);
+},true);
+
 /* One language controller for all five detail panels. */
 function cfSyncAllDetailsLanguage(lang){
  const selected=['es','en','pt'].includes(lang)?lang:'es';
  detailLanguage=selected;
  const labels={es:'Idioma seleccionado: Español',en:'Selected language: English',pt:'Idioma selecionado: Português (Brasil)'};
+ ['cf002','cf004','cf005'].forEach(id=>{
+  const status=document.getElementById(id+'-selected-language');
+  if(status)status.textContent=labels[selected];
+ });
  setDetailLanguage(selected);
  if(typeof setCF002Details==='function')setCF002Details(selected);
  if(typeof setCF003Details==='function')setCF003Details(selected);
