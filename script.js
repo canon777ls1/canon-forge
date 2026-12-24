@@ -49,6 +49,7 @@ function cfOpenProductDetails(productId){
   });
   const panel=document.getElementById(productId+'-details');
   if(!panel)return;
+  cfSyncAllDetailsLanguage(document.getElementById('language').value);
   panel.classList.add('is-open');
   panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -565,3 +566,110 @@ setCF005Details(document.getElementById('language').value);
 document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',event=>{
  event.preventDefault();cfOpenProductDetails('cf005');
 });
+
+/* Keep the site language selector and every product detail panel in sync. */
+function cfSyncAllDetailsLanguage(lang){
+ const selected=['es','en','pt'].includes(lang)?lang:'es';
+ detailLanguage=selected;
+ setDetailLanguage(selected);
+ if(typeof setCF002Details==='function')setCF002Details(selected);
+ if(typeof setCF003Details==='function')setCF003Details(selected);
+ if(typeof setCF004Details==='function')setCF004Details(selected);
+ if(typeof setCF005Details==='function')setCF005Details(selected);
+}
+const cfSiteLanguage=document.getElementById('language');
+cfSiteLanguage.addEventListener('change',event=>cfSyncAllDetailsLanguage(event.target.value));
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-detail-lang],[data-detail-lang-002],[data-detail-lang-003],[data-detail-lang-004],[data-detail-lang-005]');
+ if(!button)return;
+ const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
+ if(!['es','en','pt'].includes(lang))return;
+ cfSiteLanguage.value=lang;
+ cfSyncAllDetailsLanguage(lang);
+},true);
+cfSyncAllDetailsLanguage(cfSiteLanguage.value);
+
+/* CANON FORGE #005 — statistics, downloads, and community ratings. */
+const CF005_PRODUCT_ID='CF-005';
+async function cf005LoadStats(){
+ try{
+  const [statsResponse,reviewsResponse]=await Promise.all([
+   fetch(CF_SUPABASE_URL+'/rest/v1/product_stats?select=views,downloads&product_id=eq.CF-005',{headers:cfHeaders}),
+   fetch(CF_SUPABASE_URL+'/rest/v1/product_reviews?select=rating&product_id=eq.CF-005',{headers:cfHeaders})
+  ]);
+  if(!statsResponse.ok||!reviewsResponse.ok)throw new Error('Could not load CF-005 statistics and ratings');
+  const rows=await statsResponse.json(),reviews=await reviewsResponse.json();
+  const stats=rows[0]||{views:0,downloads:0};
+  const average=reviews.length?reviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/reviews.length:0;
+  document.getElementById('cf005-views').textContent=Number(stats.views||0).toLocaleString();
+  document.getElementById('cf005-downloads').textContent=Number(stats.downloads||0).toLocaleString();
+  document.getElementById('cf005-average').textContent=reviews.length?average.toFixed(1):'—';
+  document.getElementById('cf005-review-count').textContent=reviews.length.toLocaleString();
+ }catch(error){console.warn('CANON FORGE #005 stats:',error);}
+}
+function cf005TrackOnce(eventName){
+ const key='cf_'+eventName+'ed_v2_'+CF005_PRODUCT_ID;
+ try{
+  if(localStorage.getItem(key)==='1')return;
+  localStorage.setItem(key,'1');
+  cfRpc('track_product_event',{p_product_id:CF005_PRODUCT_ID,p_event:eventName}).then(cf005LoadStats).catch(error=>{
+   console.warn('CANON FORGE #005 event tracking:',error);
+   localStorage.removeItem(key);
+  });
+ }catch(error){console.warn('CANON FORGE #005 local tracking:',error);}
+}
+document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',()=>cf005TrackOnce('view'));
+document.addEventListener('click',event=>{
+ if(event.target.closest('a[data-cf-download="CF-005"]'))cf005TrackOnce('download');
+},true);
+let cf005SelectedRating=0;
+const cf005RatingButtons=[...document.querySelectorAll('#cf005-details [data-rating-005]')];
+function cf005RenderRating(){
+ cf005RatingButtons.forEach(button=>{
+  const value=Number(button.getAttribute('data-rating-005'));
+  button.classList.toggle('selected',value<=cf005SelectedRating);
+  button.setAttribute('aria-pressed',String(value===cf005SelectedRating));
+ });
+}
+cf005RatingButtons.forEach(button=>button.addEventListener('click',event=>{
+ event.preventDefault();event.stopPropagation();
+ if(button.disabled)return;
+ cf005SelectedRating=Number(button.getAttribute('data-rating-005'));
+ cf005RenderRating();
+ const lang=cfSiteLanguage.value;
+ document.getElementById('cf005-review-message').textContent=({
+  es:'Has seleccionado '+cf005SelectedRating+' de 5 estrellas.',
+  en:'You selected '+cf005SelectedRating+' out of 5 stars.',
+  pt:'Você selecionou '+cf005SelectedRating+' de 5 estrelas.'
+}[lang]);
+}));
+const CF005_REVIEW_KEY='cf005_review_submitted_v1';
+const cf005ReviewSubmit=document.getElementById('cf005-submit-review');
+cf005ReviewSubmit.addEventListener('click',async()=>{
+ const lang=cfSiteLanguage.value,msg=document.getElementById('cf005-review-message');
+ if(localStorage.getItem(CF005_REVIEW_KEY)){
+  msg.textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[lang]);return;
+ }
+ if(!cf005SelectedRating){
+  msg.textContent=({es:'Primero selecciona una valoración.',en:'Select a rating first.',pt:'Primeiro selecione uma avaliação.'}[lang]);return;
+ }
+ cf005ReviewSubmit.disabled=true;
+ try{
+  await cfRpc('submit_product_review',{p_product_id:CF005_PRODUCT_ID,p_rating:cf005SelectedRating});
+  localStorage.setItem(CF005_REVIEW_KEY,'1');
+  msg.textContent=({es:'¡Gracias! Tu valoración fue enviada.',en:'Thank you! Your rating was submitted.',pt:'Obrigado! Sua avaliação foi enviada.'}[lang]);
+  cf005RatingButtons.forEach(button=>button.disabled=true);
+  cf005LoadStats();
+ }catch(error){
+  console.error('CANON FORGE #005 review:',error);
+  msg.textContent=({es:'No se pudo enviar. Inténtalo de nuevo más tarde.',en:'Could not submit. Please try again later.',pt:'Não foi possível enviar. Tente novamente mais tarde.'}[lang]);
+  cf005ReviewSubmit.disabled=false;
+ }
+});
+if(localStorage.getItem(CF005_REVIEW_KEY)){
+ cf005RatingButtons.forEach(button=>button.disabled=true);
+ cf005ReviewSubmit.disabled=true;
+ document.getElementById('cf005-review-message').textContent=({es:'Ya enviaste una valoración desde este navegador.',en:'You have already submitted a rating from this browser.',pt:'Você já enviou uma avaliação neste navegador.'}[cfSiteLanguage.value]);
+}
+cf005RenderRating();
+cf005LoadStats();
