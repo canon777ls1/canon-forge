@@ -196,7 +196,7 @@ function setCF002Details(lang){
  document.getElementById('cf002-language-label').textContent=({es:'Ver ficha en',en:'View details in',pt:'Ver detalhes em'}[lang]||'Ver ficha en');
  document.querySelector('#cf002-details .detail-language-buttons').setAttribute('aria-label',({es:'Idioma de la ficha',en:'Details language',pt:'Idioma dos detalhes'}[lang]||'Idioma de la ficha'));
  document.querySelectorAll('[data-detail-lang-002]').forEach(button=>{
-  const selected=button.dataset.detailLang002===lang;
+  const selected=button.getAttribute('data-detail-lang-002')===lang;
   button.classList.toggle('active',selected);
   button.setAttribute('aria-pressed',String(selected));
 });
@@ -433,7 +433,7 @@ function setCF004Details(lang){
  document.getElementById('cf004-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf004-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf004-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
- document.querySelectorAll('[data-detail-lang-004]').forEach(b=>{const active=b.dataset.detailLang004===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ document.querySelectorAll('[data-detail-lang-004]').forEach(b=>{const active=b.getAttribute('data-detail-lang-004')===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf004-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
 const CF004_PRODUCT_ID='CF-004';
@@ -504,7 +504,7 @@ function setCF005Details(lang){
  document.getElementById('cf005-features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf005-requirements').innerHTML=d.requirements.map(x=>'<li>'+x+'</li>').join('');
  document.getElementById('cf005-install').innerHTML=d.install.map(x=>'<li>'+x+'</li>').join('');
- document.querySelectorAll('[data-detail-lang-005]').forEach(b=>{const active=b.dataset.detailLang005===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ document.querySelectorAll('[data-detail-lang-005]').forEach(b=>{const active=b.getAttribute('data-detail-lang-005')===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  document.querySelector('#cf005-details [data-close-details]').innerHTML=({es:'Ocultar detalles',en:'Hide details',pt:'Ocultar detalhes'}[lang])+' <span aria-hidden="true">×</span>';
 }
 document.querySelector('[data-cf-details="CF-005"]').addEventListener('click',event=>{
@@ -528,7 +528,7 @@ function cfSyncAllDetailsLanguage(lang){
  document.querySelectorAll('.details').forEach(panel=>{
   const buttons=panel.querySelectorAll('[data-detail-lang],[data-detail-lang-002],[data-detail-lang-003],[data-detail-lang-004],[data-detail-lang-005]');
   buttons.forEach(button=>{
-   const value=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
+   const value=button.getAttribute('data-detail-lang')||button.getAttribute('data-detail-lang-002')||button.getAttribute('data-detail-lang-003')||button.getAttribute('data-detail-lang-004')||button.getAttribute('data-detail-lang-005');
    const active=value===selected;
    button.classList.toggle('active',active);
    button.setAttribute('aria-pressed',String(active));
@@ -565,7 +565,7 @@ cfSiteLanguage.addEventListener('change',event=>cfSyncAllDetailsLanguage(event.t
 document.addEventListener('click',event=>{
  const button=event.target.closest('#cf001-details [data-detail-lang],#cf002-details [data-detail-lang-002],#cf003-details [data-detail-lang-003],#cf004-details [data-detail-lang-004],#cf005-details [data-detail-lang-005]');
  if(!button)return;
- const lang=button.dataset.detailLang||button.dataset.detailLang002||button.dataset.detailLang003||button.dataset.detailLang004||button.dataset.detailLang005;
+ const lang=button.getAttribute('data-detail-lang')||button.getAttribute('data-detail-lang-002')||button.getAttribute('data-detail-lang-003')||button.getAttribute('data-detail-lang-004')||button.getAttribute('data-detail-lang-005');
  if(!['es','en','pt'].includes(lang))return;
  event.preventDefault();
  cfSiteLanguage.value=lang;
